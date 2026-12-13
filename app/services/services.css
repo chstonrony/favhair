@@ -1,0 +1,22 @@
+.service-menu .section-shell { max-width: 1200px; }
+.menu-index, .menu-visit .link-row { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 30px; font-size: 14px; }
+.menu-index a, .menu-advice a, .menu-visit p a { text-decoration: underline; text-underline-offset: 5px; }
+.menu-index a { padding-block: 5px; }
+.menu-list { border-top: 1px solid var(--ink); }
+.menu-row { display: grid; grid-template-columns: minmax(140px, 20%) 1fr 1.35fr; gap: 5%; align-items: center; padding-block: 44px; border-bottom: 1px solid var(--line); }
+.menu-row img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+.menu-row h2, .menu-visit h2 { font: 500 clamp(24px, 2.2vw, 34px)/1.5 var(--display-serif); letter-spacing: -.045em; }
+.menu-name p:last-child { margin-top: 16px; font-size: 14px; color: #625f57; line-height: 1.9; }
+.menu-advice h3 { font-size: 18px; line-height: 1.6; font-weight: 600; letter-spacing: -.035em; }
+.menu-advice p, .menu-visit p:not(.guide-eyebrow) { margin-top: 14px; max-width: 675px; font-size: 16px; line-height: 1.85; color: #46463f; }
+.menu-advice a { display: inline-block; padding: 10px 0; margin-top: 12px; font-size: 14px; color: #405438; }
+.menu-visit { padding: 80px 0 120px; }
+@media (max-width: 850px) {
+  .menu-row { grid-template-columns: 34% 1fr; gap: 24px 6%; padding-block: 32px; }
+  .menu-name .guide-eyebrow { margin-bottom: 12px; font-size: 9px; letter-spacing: .09em; }
+  .menu-name h2 { font-size: 22px; }
+  .menu-name p:last-child { font-size: 13px; margin-top: 10px; }
+  .menu-advice { grid-column: 1/-1; }
+  .menu-visit { padding-block: 54px 110px; }
+  .menu-index, .menu-visit .link-row { gap: 8px 18px; }
+}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GuideFooter, GuideHeader, renderInline } from "../../components/GuideChrome";
 import { BOOKING_URL, MAP_URL, SITE_URL, getGuide, guides, type GuideBlock } from "../../lib/guides";
 import Link from "next/link";
+import { MENU_URL, SALON_ID, services, salonAddress } from "../../lib/salon";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -73,11 +74,15 @@ export default async function GuidePage({ params }: PageProps) {
   if (!guide) notFound();
 
   const url = `${SITE_URL}/guide/${guide.slug}`;
+  const service = services.find(item => item.guide === slug);
   const related = guide.related.map(getGuide).filter((item) => item !== undefined);
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
+      "@id": `${url}#article`,
+      isPartOf: { "@id": `${SITE_URL}/guide` },
+      ...(service && { about: { "@type": "Service", name: service.title, url: `${MENU_URL}#${service.id}`, provider: { "@id": SALON_ID } } }),
       headline: guide.title,
       description: guide.description,
       image: `${SITE_URL}${guide.image.src}`,
@@ -85,9 +90,10 @@ export default async function GuidePage({ params }: PageProps) {
       dateModified: guide.updated,
       inLanguage: "ko-KR",
       mainEntityOfPage: url,
-      author: { "@type": "HairSalon", "@id": `${SITE_URL}/#salon`, name: "페이브헤어", url: `${SITE_URL}/` },
+      author: { "@type": "HairSalon", "@id": SALON_ID, address: salonAddress, name: "페이브헤어", url: `${SITE_URL}/` },
       publisher: {
-        "@type": "Organization",
+        "@type": "HairSalon",
+        "@id": SALON_ID,
         name: "페이브헤어",
         url: `${SITE_URL}/`,
         logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` },
@@ -130,6 +136,12 @@ export default async function GuidePage({ params }: PageProps) {
           <p className="guide-eyebrow">{guide.category} · 호평동 미용실 페이브헤어</p>
           <h1>{guide.title}</h1>
           <p className="guide-lead">{guide.lead}</p>
+          <div className="guide-options">
+            <Link href={service ? `/services#${service.id}` : "/services"}>
+              {service ? `${service.title} 상담 안내` : "페이브헤어 시술 메뉴"} ↗
+            </Link>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer">가격과 예약 시간 확인 ↗</a>
+          </div>
           <p className="guide-meta">
             <span>페이브헤어</span>
             <time dateTime={guide.updated}>{formatDate(guide.updated)} 고침</time>
@@ -186,7 +198,7 @@ export default async function GuidePage({ params }: PageProps) {
           <section className="guide-visit" aria-label="페이브헤어 위치와 예약">
             <p className="guide-section-label">VISIT FAV</p>
             <p>
-              페이브헤어는 경기 남양주시 늘을2로 26 메인시네마타워 203-1호, 평내호평역 1번 출구에서 254m 거리에 있습니다.
+              페이브헤어는 경기 남양주시 호평동 늘을2로 26 메인시네마타워 2층 203-1호, 평내호평역 1번 출구에서 254m 거리에 있습니다.
               영업시간은 매일 10:00~19:00입니다.
             </p>
             <div className="link-row">

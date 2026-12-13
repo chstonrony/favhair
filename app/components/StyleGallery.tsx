@@ -1,5 +1,6 @@
 "use client";
 
+import { INSTAGRAM_URL } from "../lib/channels";
 import { useEffect, useState } from "react";
 import { isSupabaseConfigured, publicImageUrl } from "../lib/supabase-config";
 import type { PhotoRow } from "../lib/supabase";
@@ -60,7 +61,7 @@ export default function StyleGallery({ styles }: { styles: StyleItem[] }) {
     <>
       <div className="style-feed-bar" aria-label="페이브헤어 시그니처 룩북">
         <span className="feed-avatar">F</span>
-        <span className="feed-account"><strong>@FAVHAIR.LOOKS</strong><small>PYEONGNAE · HOPYEONG</small></span>
+        <span className="feed-account"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><strong>@favhair.official</strong></a><small>PYEONGNAE · HOPYEONG</small></span>
         <span className="feed-count">{`01 — ${pad(featured.length)}`}</span>
       </div>
       <div className="style-grid">

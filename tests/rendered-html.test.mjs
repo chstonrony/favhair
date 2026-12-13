@@ -20,16 +20,16 @@ test("server-renders the FAV HAIR trust story", async () => {
 
   const html = await response.text();
   assert.match(html, /<html lang="ko">/i);
-  assert.match(html, /페이브헤어 \| 평내호평 미용실 · 호평동 17년 경력 헤어살롱/);
+  assert.match(html, /페이브헤어 \| 남양주 호평동 미용실 · 평내호평역 1번 출구/);
   assert.match(html, /href="\/guide\/perm-aftercare"/);
   assert.match(html, /오래 머문다는 것은/);
   assert.match(html, /대표원장/);
-  assert.match(html, /디자이너 민서/);
+  assert.match(html, /민서 실장/);
   assert.match(html, /MORE STYLES/);
   assert.match(html, /style-12\.png/);
   assert.match(html, /sojeong-enhanced\.png/);
   assert.match(html, /SOFT REGENT CUT/);
-  assert.match(html, /실제 고객후기 모두 보기/);
+  assert.match(html, /실제 고객 후기 모두 보기/);
   assert.match(html, /함께 오래 성장할/);
   assert.doesNotMatch(html, /class="recruit-image"/);
   assert.match(html, /pf\.kakao\.com\/_xmxmhen/);

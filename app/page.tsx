@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import "./editorial.css";
 import StyleGallery from "./components/StyleGallery";
-import { guides } from "./lib/guides";
+import { guides, BOOKING_URL, KAKAO_URL, SITE_URL, MAP_URL } from "./lib/guides";
+import { catalog, GOOGLE_MAP, INSTAGRAM_URL, PLACE_URL, SALON_ID, salonAddress } from "./lib/salon";
 import { customerReviews } from "./lib/reviews";
 import { visitQuestions } from "./lib/visit-questions";
 import Link from "next/link";
 
-const BOOKING_URL = "https://m.place.naver.com/hairshop/12857507/stylist";
 const REVIEW_URL = "https://m.place.naver.com/hairshop/12857507/review/visitor";
 const BLOG_URL = "https://blog.naver.com/idhair8104";
-const KAKAO_URL = "https://pf.kakao.com/_xmxmhen";
-const SITE_URL = "https://www.favhair.co.kr";
 
 const styles = [
   { src: "/assets/style-01.png", alt: "소프트 브라운 레이어드 C컬", name: "소프트 브라운 레이어드", english: "SOFT BROWN LAYERED" },
@@ -30,9 +28,9 @@ const styles = [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    absolute: "페이브헤어 | 평내호평 미용실 · 호평동 17년 경력 헤어살롱",
+    absolute: "페이브헤어 | 남양주 호평동 미용실 · 평내호평역 1번 출구",
   },
-  description: "남양주 호평동, 평내호평역 1번 출구 앞 미용실 페이브헤어. 한 자리에서 17년, 소정 대표원장과 민서 실장이 커트·펌·컬러와 오래 어울리는 스타일을 제안합니다. 네이버 예약 가능.",
+  description: "평내호평역 1번 출구에서 254m, 호평동 페이브헤어입니다. 소정 대표원장과 민서 실장이 레이어드컷, 남자 커트와 다운펌, 볼륨매직, 펌, 염색을 상담합니다. 시술 메뉴와 방문 후기, 주차 안내, 네이버 예약을 확인하세요.",
   keywords: ["페이브헤어", "FAV HAIR", "평내호평 미용실", "평내호평역 미용실", "호평동 미용실", "남양주 호평동 미용실", "남양주 미용실", "소정 원장"],
   alternates: { canonical: `${SITE_URL}/` },
   robots: {
@@ -60,30 +58,22 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "HairSalon",
-  "@id": `${SITE_URL}/#salon`,
+  "@id": SALON_ID,
   name: "페이브헤어",
   alternateName: ["FAV HAIR", "페이브 헤어"],
   description: "남양주 호평동, 평내호평역 인근 헤어살롱. 소정 원장과 민서 실장이 커트, 펌, 볼륨매직과 염색을 상담합니다.",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og.png`,
   telephone: "+82-31-511-7345",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "늘을2로 26 메인시네마타워 203-1호",
-    addressLocality: "남양주시",
-    addressRegion: "경기도",
-    addressCountry: "KR",
-  },
+  address: salonAddress,
+  logo: `${SITE_URL}/icon-512.png`,
+  employee: [
+    { "@type": "Person", name: "소정", jobTitle: "대표원장", url: `${SITE_URL}/#team` },
+    { "@type": "Person", name: "민서", jobTitle: "실장", url: `${SITE_URL}/#team` },
+  ],
   geo: { "@type": "GeoCoordinates", latitude: 37.655146, longitude: 127.2442238 },
-  hasMap: "https://naver.me/xTsec6Zh",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "페이브헤어 시술 안내",
-    itemListElement: ["여성 레이어드컷", "남성 커트", "웨이브 펌", "다운펌", "볼륨매직", "염색"].map((name) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name, provider: { "@id": `${SITE_URL}/#salon` }, areaServed: "남양주시 호평동·평내동" },
-    })),
-  },
+  hasMap: [MAP_URL, GOOGLE_MAP],
+  hasOfferCatalog: catalog,
   areaServed: ["남양주시 호평동", "남양주시 평내동"],
   openingHoursSpecification: [{
     "@type": "OpeningHoursSpecification",
@@ -91,7 +81,7 @@ const structuredData = {
     opens: "10:00",
     closes: "19:00",
   }],
-  sameAs: [REVIEW_URL, "https://naver.me/xTsec6Zh", KAKAO_URL, BLOG_URL],
+  sameAs: [PLACE_URL, GOOGLE_MAP, KAKAO_URL, BLOG_URL, INSTAGRAM_URL],
   potentialAction: {
     "@type": "ReserveAction",
     target: { "@type": "EntryPoint", urlTemplate: BOOKING_URL, inLanguage: "ko-KR" },
@@ -106,7 +96,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([
           structuredData,
-          { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "페이브헤어", alternateName: "FAV HAIR", inLanguage: "ko-KR", publisher: { "@id": `${SITE_URL}/#salon` } },
+          { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "페이브헤어", alternateName: "FAV HAIR", inLanguage: "ko-KR", publisher: { "@id": SALON_ID } },
           { "@context": "https://schema.org", "@type": "FAQPage", "@id": `${SITE_URL}/#visit-questions`, mainEntity: visitQuestions.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
         ]) }}
       />
@@ -252,10 +242,11 @@ export default function Home() {
           </div>
           <div>
             <h2>Natural, with intention.</h2>
-            <p>과하지 않게, 당신다운 결을 살리는 디자인.</p>
+            <p>남양주 호평동 페이브헤어에서 제안하는 레이어드컷, 웨이브 펌, 남자 커트와 컬러를 살펴보세요.</p>
           </div>
         </div>
         <StyleGallery styles={styles} />
+        <Link className="text-link" href="/services">시술 메뉴와 가격 확인 방법 <span aria-hidden="true">↗</span></Link>
       </section>
 
       <section className="space-section" id="space">
@@ -284,7 +275,7 @@ export default function Home() {
       <section className="space-gallery section-shell" id="space-gallery" aria-label="페이브 헤어 공간 사진">
         <div className="space-gallery-heading">
           <span className="feed-avatar">F</span>
-          <span className="feed-account"><strong>@FAVHAIR.SPACE</strong><small>THE SALON, IN DETAIL</small></span>
+          <span className="feed-account"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><strong>@favhair.official</strong></a><small>THE SALON, IN DETAIL</small></span>
           <span className="feed-count">01 — 03</span>
         </div>
         <div className="space-gallery-track">
@@ -353,7 +344,8 @@ export default function Home() {
             <p>경기 남양주시 늘을2로 26<br />메인시네마타워 203-1호</p>
             <p className="visit-note">남양주 호평동 · 평내호평역 1번 출구에서 254m</p>
             <div className="link-row">
-              <a href="https://naver.me/xTsec6Zh" target="_blank" rel="noreferrer">네이버 지도 ↗</a>
+              <a href={MAP_URL} target="_blank" rel="noreferrer">네이버 지도 ↗</a>
+              <a href={GOOGLE_MAP} target="_blank" rel="noreferrer">구글 지도 ↗</a>
               <a href="https://kko.to/m-lv-U-bkt" target="_blank" rel="noreferrer">카카오맵 ↗</a>
             </div>
           </article>
@@ -445,6 +437,7 @@ export default function Home() {
         <div className="footer-mark">FAV HAIR</div>
         <p>TIME BUILDS TRUST.</p>
         <nav className="footer-channels" aria-label="페이브헤어 공식 채널">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">인스타그램 ↗</a>
           <a href={BLOG_URL} target="_blank" rel="noreferrer">네이버 블로그 ↗</a>
           <a href={REVIEW_URL} target="_blank" rel="noreferrer">네이버 플레이스 ↗</a>
           <a href={KAKAO_URL} target="_blank" rel="noreferrer">카카오 문의 ↗</a>

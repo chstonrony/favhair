@@ -1,3 +1,4 @@
+import { MENU_URL, MENU_UPDATED } from "./lib/salon";
 import type { MetadataRoute } from "next";
 import { SITE_URL, guides } from "./lib/guides";
 
@@ -6,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date("2026-11-26"),
+      lastModified: new Date("2026-12-13"),
       changeFrequency: "monthly",
       priority: 1,
     },
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    { url: MENU_URL, lastModified: new Date(MENU_UPDATED) },
     ...guides.map((guide) => ({
       url: `${SITE_URL}/guide/${guide.slug}`,
       lastModified: new Date(guide.updated),
