@@ -3,7 +3,7 @@ import { SITE_URL } from "./guides";
 export { INSTAGRAM_URL, PLACE_URL, GOOGLE_MAP } from "./channels";
 export const SALON_ID = `${SITE_URL}/#salon`;
 export const MENU_URL = `${SITE_URL}/services`;
-export const MENU_UPDATED = "2026-12-14";
+export const MENU_UPDATED = "2026-12-15";
 
 export const salonAddress = {
   "@type": "PostalAddress",
@@ -28,7 +28,7 @@ export const services = [
     photo: "11", alt: "옆머리를 짧게 정리한 소프트 리젠트컷",
     question: "옆머리가 뜨면 커트할 때마다 다운펌을 해야 하나요?",
     answer: "귀 위가 길어져 부풀어 보인다면 커트로도 정리할 수 있어요. 짧게 자를수록 바깥으로 뻗는 직모라면 옆머리 길이를 조금 남기고, 뜨는 부분만 다운펌을 할지 상담합니다.",
-    guide: "down-perm-cycle", more: "다운펌을 다시 할 시기 살펴보기",
+    guide: "down-perm-cycle", comparison: "mens-haircut", compareLabel: "댄디컷과 리젠트컷 사진 비교", more: "다운펌을 다시 할 시기 살펴보기",
   },
   {
     id: "perm", shortName: "웨이브 펌", title: "레이어드펌 · 웨이브 펌", label: "PERM",
@@ -52,7 +52,7 @@ export const services = [
     photo: "09", alt: "붉은빛을 더한 버건디 레이어드 헤어 컬러",
     question: "뿌리만 맞출까요, 전체 톤을 바꿀까요?",
     answer: "지금 색이 마음에 들고 새로 자란 부분만 눈에 띄면 뿌리염색부터 상담하세요. 중간과 끝의 색이 다르게 빠졌다면 자연광에서 찍은 사진과 최근 염색·탈색 시기를 알려 주세요.",
-    guide: "color-aftercare", more: "염색 후 첫 샴푸와 색 관리법 보기",
+    guide: "color-aftercare", comparison: "roots-or-full-color", compareLabel: "뿌리염색과 전체염색 비용 비교", more: "염색 후 첫 샴푸와 색 관리법 보기",
   },
 ];
 

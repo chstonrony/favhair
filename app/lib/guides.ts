@@ -1,3 +1,6 @@
+import { fee } from "./prices";
+import { getExamples } from "./style-examples";
+
 export const SITE_URL = "https://www.favhair.co.kr";
 export const BOOKING_URL = "https://m.place.naver.com/hairshop/12857507/stylist";
 export const KAKAO_URL = "https://pf.kakao.com/_xmxmhen";
@@ -124,6 +127,8 @@ export const guides: Guide[] = [
           { type: "list", items: [
             "곱슬을 펴면 머리가 납작해질까 걱정되세요? 10월 30일 방문 고객은 볼륨매직 후 머리가 너무 달라붙지 않고 자연스럽게 정리된 점이 좋았다고 남겼어요. 끝에 컬까지 원하시면 [볼륨매직과 매직세팅펌](/guide/volume-magic-vs-magic-setting)을 비교해 보세요.",
             "아침에 남자 머리 손질이 어렵다면, 11월 24일 방문 후기에서 민서 실장에게 관리법을 배운 경험을 볼 수 있어요. [옆머리가 뜨는 시기](/guide/down-perm-cycle)에 따라 커트만 할지 다운펌을 더할지 상담해 보세요.",
+            "출근 전 앞머리 손질이 고민이라면 [댄디컷과 리젠트컷 사진](/guide/mens-haircut)을 비교해 보세요. 이마를 어느 정도 드러내고 싶은지 정하는 데 도움이 돼요.",
+            "염색을 다시 할 때가 됐다면 [뿌리염색과 전체염색 가격](/guide/roots-or-full-color)을 확인하고, 새로 자란 부분과 머리끝이 함께 보이는 사진을 준비해 주세요.",
             "긴 머리에 웨이브를 넣고 싶다면, [소정 원장의 롱레이어드펌·모즈펌·세미히피펌](/guide/signature-perms)을 비교하고 원하는 컬이 어디서 시작되는지 알려 주세요.",
           ] },
           { type: "p", text: "두 고객이 2026년에 남긴 글은 [홈페이지의 후기 모음](/#reviews)에서 발췌문으로 보실 수 있어요. 다른 고객의 경험은 [네이버 방문자 리뷰](https://m.place.naver.com/hairshop/12857507/review/visitor)에서 살펴보세요." },
@@ -156,7 +161,7 @@ export const guides: Guide[] = [
     sources: [],
     related: ["layered-cut", "perm-aftercare", "color-aftercare"],
     published: "2026-11-24",
-    updated: "2026-12-14",
+    updated: "2026-12-15",
   },
   {
     slug: "signature-perms",
@@ -165,7 +170,7 @@ export const guides: Guide[] = [
     metaTitle: "호평동 소정 원장의 롱레이어드펌·모즈펌·세미히피펌 비교",
     description: "긴 머리의 흐름을 살릴 땐 롱레이어드펌, 단정한 볼륨은 모즈펌, 잔잔한 웨이브는 세미히피펌. 평내호평역 페이브헤어 소정 대표원장의 시그니처 펌 세 가지를 비교합니다.",
     lead: "긴 머리에 가벼운 움직임을 주고 싶다면 롱레이어드펌, 단정한 윤곽과 부드러운 볼륨을 원한다면 모즈펌, 머리 전체에 웨이브가 보이면 좋겠다면 세미히피펌을 살펴보세요.",
-    image: { src: "/assets/guide/interior-01.jpg", alt: "남양주 호평동 페이브헤어의 거울과 시술 좌석" },
+    image: getExamples("signature-perms")[0],
     summary: [
       "세 스타일은 페이브헤어 소정 대표원장의 시그니처 펌입니다.",
       "평소 머리를 푸는지 묶는지, 어느 높이부터 컬이 보였으면 하는지 생각해 보세요.",
@@ -206,7 +211,7 @@ export const guides: Guide[] = [
     ],
     sources: [],
     related: ["layered-cut", "volume-magic-vs-magic-setting", "perm-aftercare"],
-    published: "2026-12-13", updated: "2026-12-13",
+    published: "2026-12-13", updated: "2026-12-15",
   },
   {
     slug: "perm-aftercare",
@@ -372,9 +377,9 @@ export const guides: Guide[] = [
       { q: "염색 후 두피가 가렵고 붉어졌어요.", a: "발진, 붉어짐, 부기, 화끈거림, 가려움은 염색약에 대한 알레르기 반응일 수 있습니다. 피부과 진료를 받으시고, 다음 염색 전에 디자이너에게 꼭 알려 주세요." },
     ],
     sources: [MATRIX_COLOR, AAD_COLOR, AAD_HABITS, AAD_HEALTHY],
-    related: ["perm-aftercare", "volume-magic-vs-magic-setting", "visit-parking-booking"],
+    related: ["roots-or-full-color", "perm-aftercare", "volume-magic-vs-magic-setting", "visit-parking-booking"],
     published: "2026-11-24",
-    updated: "2026-11-26",
+    updated: "2026-12-15",
   },
   {
     slug: "volume-magic-vs-magic-setting",
@@ -389,7 +394,7 @@ export const guides: Guide[] = [
       "매직세팅펌은 위쪽은 펴고, 끝에는 C컬이나 S컬을 넣습니다.",
       "뿌리만 자라서 불편하다면 전체 시술 대신 뿌리매직으로 충분할 수 있습니다.",
     ],
-    image: { src: "/assets/guide/interior-01.jpg", alt: "거울과 조명이 있는 페이브헤어 시술 공간" },
+    image: getExamples("volume-magic-vs-magic-setting")[0],
     sections: [
       {
         id: "compare",
@@ -461,7 +466,7 @@ export const guides: Guide[] = [
     sources: [AAD_HABITS, AAD_HEALTHY],
     related: ["perm-aftercare", "color-aftercare", "layered-cut"],
     published: "2026-11-24",
-    updated: "2026-12-13",
+    updated: "2026-12-15",
   },
   {
     slug: "down-perm-cycle",
@@ -553,24 +558,24 @@ export const guides: Guide[] = [
       { q: "다운펌이 금방 풀리는 이유가 뭔가요?", a: "새로 자란 뿌리와 모발 상태, 시술 방식, 관리 습관에 따라 다시 뜨는 시점이 달라질 수 있습니다. 빨리 풀린 것처럼 느껴진다면 담당 디자이너에게 상태를 확인받아 주세요." },
     ],
     sources: [AAD_HEALTHY],
-    related: ["perm-aftercare", "visit-parking-booking", "layered-cut"],
+    related: ["mens-haircut", "perm-aftercare", "visit-parking-booking", "layered-cut"],
     published: "2026-11-24",
-    updated: "2026-12-13",
+    updated: "2026-12-15",
   },
   {
     slug: "layered-cut",
     category: "DESIGN",
-    title: "레이어드컷, 층이 시작되는 위치를 고르는 법과 말리는 순서",
-    metaTitle: "레이어드컷, 턱선과 쇄골 중 어디부터? 긴 머리·묶는 머리 손질법",
+    title: "긴 머리 레이어드컷, 턱선부터 할까요, 쇄골부터 할까요?",
+    metaTitle: "긴 머리 레이어드컷 사진 비교, 턱선과 쇄골 중 어디부터?",
     description:
-      "머리를 자주 묶으면 쇄골 부근부터, 얼굴 옆선을 감싸고 싶다면 턱선부터 살펴보세요. 호평동 페이브헤어가 긴 머리와 중단발의 층 위치, 숱이 적을 때의 커트와 드라이 순서를 안내합니다.",
+      "머리를 자주 묶으면 쇄골 부근부터, 얼굴 옆선을 감싸고 싶다면 턱선부터 살펴보세요. 호평동 페이브헤어의 긴 머리 스타일 두 가지를 사진으로 비교하고, 중단발이나 숱이 적은 머리에 층을 내는 방법과 드라이 순서를 확인하세요.",
     lead: "얼굴 옆선을 감싸고 싶다면 턱선, 자주 묶는 긴 머리라면 쇄골 근처부터 층을 생각해 보세요. 어깨에 닿는 중단발은 끝이 뻗는 방향까지 보고 정하는 게 좋습니다.",
     summary: [
       "레이어드컷은 층의 양보다 층이 시작되는 위치가 인상을 정합니다.",
-      "모발이 가늘고 숱이 적다면 겉 층만 살짝 내는 편이 낫습니다.",
+      "모발이 가늘고 숱이 적다면 겉층만 살짝 내는 편이 낫습니다.",
       "드라이는 뿌리부터, 얼굴 옆 머리는 방향을 잡고 말립니다.",
     ],
-    image: { src: "/assets/guide/salon-detail.jpg", alt: "페이브헤어의 거울과 조명" },
+    image: getExamples("layered-cut")[0],
     sections: [
       {
         id: "what",
@@ -611,7 +616,7 @@ export const guides: Guide[] = [
               "기르는 중이라 길이는 지키면서 정돈하고 싶은 분",
             ],
           },
-          { type: "p", text: "모발이 가늘고 숱이 적다면 층을 많이 낼수록 끝이 더 얇아 보일 수 있습니다. 이럴 때는 겉 층만 살짝 내거나 일자 라인을 살리는 편이 낫습니다. 머리끝 손상이 심하다면 층보다 상한 길이를 먼저 정리하는 것이 순서입니다." },
+          { type: "p", text: "모발이 가늘고 숱이 적다면 층을 많이 낼수록 끝이 더 얇아 보일 수 있습니다. 이럴 때는 겉층만 살짝 내거나 일자 라인을 살리는 편이 낫습니다. 머리끝 손상이 심하다면 층보다 상한 길이를 먼저 정리하는 것이 순서입니다." },
         ],
       },
       {
@@ -654,14 +659,111 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
-      { q: "레이어드컷은 숱이 적어도 할 수 있나요?", a: "할 수 있지만 층을 많이 낼수록 끝이 얇아 보일 수 있습니다. 겉 층만 살짝 내거나 일자 라인을 살리는 방법을 먼저 검토합니다." },
+      { q: "레이어드컷은 숱이 적어도 할 수 있나요?", a: "할 수 있지만 층을 많이 낼수록 끝이 얇아 보일 수 있습니다. 겉층만 살짝 내거나 일자 라인을 살리는 방법을 먼저 검토합니다." },
       { q: "레이어드컷을 하면 손질이 더 어려워지나요?", a: "층이 시작되는 위치에 따라 다릅니다. 쇄골 근처에서 시작하면 손질 부담이 적고, 광대 근처까지 올라오면 움직임이 큰 만큼 드라이가 조금 더 필요합니다." },
       { q: "머리를 기르는 중에도 레이어드컷을 할 수 있나요?", a: "길이는 지키면서 끝의 무게만 덜어내는 방식으로 할 수 있습니다. 상담할 때 기르는 중이라고 알려 주세요." },
     ],
     sources: [AAD_HEALTHY],
     related: ["perm-aftercare", "volume-magic-vs-magic-setting", "visit-parking-booking"],
     published: "2026-11-24",
-    updated: "2026-12-13",
+    updated: "2026-12-15",
+  },
+  {
+    slug: "mens-haircut",
+    category: "MEN’S HAIR",
+    title: "댄디컷과 리젠트컷, 아침에 앞머리를 어떻게 하세요?",
+    metaTitle: "호평동 남자 커트 가격과 스타일 비교, 댄디컷·리젠트컷·다운펌",
+    description: `평내호평역 페이브헤어의 남성컷은 민서 실장 ${fee("남성컷")}, 소정 원장 ${fee("남성컷", true)}입니다. 댄디컷과 리젠트컷 사진을 비교하고 옆머리 다운펌이 필요한 경우를 알아보세요.`,
+    lead: "앞머리를 내려도 자연스러웠으면 한다면 댄디컷, 이마를 드러내고 귀 주변을 깔끔하게 정리하고 싶다면 리젠트컷부터 살펴보세요. 평소 안경을 쓰신다면 안경을 쓴 채로 옆선을 확인해 보세요.",
+    image: getExamples("mens-haircut")[0],
+    summary: [
+      `호평동 페이브헤어 남성컷은 민서 실장 ${fee("남성컷")}, 소정 원장 ${fee("남성컷", true)}입니다.`,
+      `다운펌과 커트를 함께 받으면 ${fee("다운펌 + 컷")}부터입니다. 누르는 범위에 따라 가격이 달라져요.`,
+      "커트 직후와 2주 뒤, 어느 때 옆머리가 더 불편한지 알려 주세요.",
+    ],
+    sections: [
+      {
+        id: "fringe", label: "01 · FRINGE", heading: "평일에는 내리고, 주말에는 올리고 싶다면",
+        blocks: [
+          { type: "p", text: "앞머리를 자르기 전에 평소 가르마대로 빗어 내려 보세요. 눈썹에 닿는 길이에서 옆으로 넘겼을 때 관자놀이 쪽이 비어 보이는지도 확인합니다. 두 가지 모양을 번갈아 한다면 넘길 수 있는 길이를 먼저 남겨 두는 편이 좋아요." },
+          { type: "note", text: "상담할 때 이렇게 말씀해 보세요. “출근할 때는 말리기만 해요. 가끔 이마를 보이게 넘길 수 있으면 좋겠어요.”" },
+        ],
+      },
+      {
+        id: "sides", label: "02 · SIDE LINE", heading: "옆머리가 뜨는 시점이 다르면 커트도 달라요",
+        blocks: [
+          { type: "list", items: [
+            "자른 날부터 귀 위가 뻗는다면 짧게 자를수록 들리는 부분을 찾아 길이를 조금 남겨 봅니다.",
+            "몇 주 지나야 안경 다리 위에 머리가 쌓인다면 귀 주변의 무게를 커트로 덜어내는 방법도 있어요.",
+            "뒤는 차분하고 관자놀이만 뜬다면 그 부분만 누를 수 있는지 상담해 보세요.",
+          ] },
+          { type: "p", text: "[다운펌을 다시 하는 시기와 말리는 방법](/guide/down-perm-cycle)도 함께 확인하세요." },
+        ],
+      },
+      {
+        id: "price", label: "03 · PRICE", heading: "페이브헤어 남자 커트와 다운펌 가격",
+        blocks: [
+          { type: "table", head: ["예약 메뉴", "기본가격"], rows: [
+            ["남성컷", `민서 실장 ${fee("남성컷")} · 소정 원장 ${fee("남성컷", true)}`],
+            ...["다운펌 + 컷", "다운펌 + 컷 (옆·뒤)", "다운펌 + 컷 (전체)"].map(name => [name, fee(name) + "부터"]),
+          ] },
+          { type: "p", text: "다운펌과 컷이 함께 적힌 메뉴는 커트가 포함된 금액입니다. 예약 전 [시술별 가격표](/services#prices-down-perm)에서 메뉴와 담당자를 확인하세요." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "댄디컷을 하면 다운펌도 해야 하나요?", a: "옆머리가 자연스럽게 가라앉는다면 커트만으로도 연출할 수 있어요. 평소 말리는 방향과 귀 위가 뜨는 정도를 먼저 확인합니다." },
+      { q: "리젠트컷을 상담할 때 어떤 사진이 도움이 되나요?", a: "원하는 앞머리 높이가 보이는 정면 사진과 귀 주위 길이가 보이는 옆모습을 함께 고르세요. 평소 제품을 사용하는지도 알려 주시면 좋아요." },
+    ],
+    sources: [], related: ["down-perm-cycle", "visit-parking-booking"],
+    published: "2026-12-15", updated: "2026-12-15",
+  },
+  {
+    slug: "roots-or-full-color",
+    category: "COLOR",
+    title: "뿌리염색만 할까요, 전체염색을 할까요?",
+    metaTitle: "호평동 뿌리염색·전체염색 가격과 기장 추가요금 비교",
+    description: `남양주 호평동 페이브헤어 뿌리염색은 ${fee("뿌리염색")}부터, 전체염색은 ${fee("전체염색")}부터입니다. 새로 자란 부분과 퇴색한 끝을 구분하고 염색 범위와 길이에 따른 비용을 확인하세요.`,
+    lead: "거울 앞에서 가르마를 바꿔 보세요. 새로 자란 부분만 어둡고 그 아래 색이 마음에 든다면 뿌리염색을, 묶은 머리끝까지 색을 바꾸고 싶다면 전체염색을 먼저 상담해 보세요.",
+    image: getExamples("roots-or-full-color")[0],
+    summary: [
+      `평내호평역 페이브헤어의 뿌리염색은 ${fee("뿌리염색")}부터, 전체염색은 ${fee("전체염색")}부터입니다.`,
+      "전체염색은 어깨 아래와 가슴 아래 길이에 따라 기장 요금이 달라집니다.",
+      "어두운 색으로 덮은 적이 있거나 탈색한 부분이 남아 있다면 시기와 위치를 알려 주세요.",
+    ],
+    sections: [
+      {
+        id: "range", label: "01 · COLOR CHECK", heading: "창가에서 가르마와 머리끝을 같이 보세요",
+        blocks: [
+          { type: "p", text: "머리끝을 한 줌 잡아 귀 옆으로 올려 보세요. 가르마 바로 아래의 기존 염색모와 끝 색이 비슷한가요? 두 부분의 색이 마음에 든다면 새로 자란 부분을 기존 색에 맞추는 방법부터 살펴봅니다." },
+          { type: "p", text: "끝에서만 노란 기나 붉은 기가 눈에 띈다면 그 부분을 따로 보여 주세요. 뿌리염색은 새로 자란 부분을 다루기 때문에 이미 빠진 끝 색은 그대로 남아요." },
+        ],
+      },
+      {
+        id: "cost", label: "02 · PRICE", heading: "전체염색 비용은 머리 길이로 어떻게 달라지나요?",
+        blocks: [
+          { type: "table", head: ["시술 범위", "기본가격과 기장 요금"], rows: [
+            ["뿌리염색", `${fee("뿌리염색")}부터 · 자란 길이 확인 필요`],
+            ["전체염색", `${fee("전체염색")}부터`],
+            ["전체염색 기장 추가", "어깨 아래 20,000원 · 가슴 아래 40,000원"],
+          ] },
+          { type: "p", text: "모발 길이가 경계에 있거나 이전에 어둡게 염색한 머리를 밝히려면 예약 전에 시술 범위와 약제에 따른 비용을 확인해 주세요. [페이브헤어 염색 가격표 보기](/services#prices-color)" },
+        ],
+      },
+      {
+        id: "consult", label: "03 · CONSULTATION", heading: "염색 상담에 도움이 되는 사진 두 장",
+        blocks: [
+          { type: "list", ordered: true, items: ["창가에서 가르마를 타고 새로 자란 부분이 보이게 찍어 보세요.", "같은 자리에서 머리를 풀고, 어깨선과 머리끝이 모두 보이게 찍어 주세요. 색을 바꾸는 필터는 꺼 두세요."] },
+          { type: "p", text: "시술을 마쳤다면 [염색 후 첫 샴푸와 색을 관리하는 법](/guide/color-aftercare)도 확인해 보세요." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "새치가 보이면 전체를 다시 염색해야 하나요?", a: "새치가 새로 자란 부분에만 보이고 나머지 색을 유지하고 싶다면 뿌리염색부터 상담할 수 있어요. 평소 가르마와 귀 옆에서 신경 쓰이는 곳을 보여 주세요." },
+      { q: "뿌리염색은 몇 cm까지 가능한가요?", a: "자라난 길이와 기존 색의 경계에 따라 시술 범위가 달라집니다. 마지막 염색 날짜와 현재 가르마 사진을 준비해 예약 전에 매장에 확인해 주세요." },
+    ],
+    sources: [], related: ["color-aftercare", "visit-parking-booking"],
+    published: "2026-12-15", updated: "2026-12-15",
   },
 ];
 

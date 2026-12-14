@@ -1,11 +1,4 @@
-import { prices, won } from "./prices";
-
-function fee(name: string, director = false) {
-  const row = prices.flatMap(group => group.rows).find(([item]) => item === name);
-  const amount = row?.[director ? 2 : 1];
-  if (!amount) throw new Error("Missing price for " + name);
-  return won(amount);
-}
+import { fee } from "./prices";
 
 // Keep answers visible on the page and identical to the FAQ structured data.
 export const visitQuestions = [

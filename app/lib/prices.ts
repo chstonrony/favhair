@@ -25,3 +25,10 @@ export const prices: Group[] = [
 ];
 
 export const won = (amount: number) => amount.toLocaleString("ko-KR") + "원";
+
+export function fee(name: string, director = false) {
+  const row = prices.flatMap(group => group.rows).find(([item]) => item === name);
+  const amount = row?.[director ? 2 : 1];
+  if (!amount) throw new Error("Missing price for " + name);
+  return won(amount);
+}

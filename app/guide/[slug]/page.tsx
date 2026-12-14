@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { getExamples } from "../../lib/style-examples";
 import { notFound } from "next/navigation";
 import { GuideFooter, GuideHeader, renderInline } from "../../components/GuideChrome";
 import { BOOKING_URL, MAP_URL, SITE_URL, getGuide, guides, type GuideBlock } from "../../lib/guides";
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = `${SITE_URL}/guide/${guide.slug}`;
   return {
     title: guide.metaTitle,
+    robots: { index: true, follow: true, "max-image-preview": "large" },
     description: guide.description,
     alternates: { canonical: url },
     openGraph: {
@@ -74,7 +77,8 @@ export default async function GuidePage({ params }: PageProps) {
   if (!guide) notFound();
 
   const url = `${SITE_URL}/guide/${guide.slug}`;
-  const service = services.find(item => item.guide === slug);
+  const service = services.find(item => item.guide === slug || item.comparison === slug);
+  const looks = getExamples(slug);
   const related = guide.related.map(getGuide).filter((item) => item !== undefined);
   const structuredData = [
     {
@@ -85,7 +89,10 @@ export default async function GuidePage({ params }: PageProps) {
       ...(service && { about: { "@type": "Service", name: service.title, url: `${MENU_URL}#${service.id}`, provider: { "@id": SALON_ID } } }),
       headline: guide.title,
       description: guide.description,
-      image: `${SITE_URL}${guide.image.src}`,
+      image: looks.length ? looks.map(look => ({
+        "@type": "ImageObject", contentUrl: SITE_URL + look.src, url: SITE_URL + look.src,
+        name: look.title, caption: look.note, description: look.alt,
+      })) : `${SITE_URL}${guide.image.src}`,
       datePublished: guide.published,
       dateModified: guide.updated,
       inLanguage: "ko-KR",
@@ -149,9 +156,25 @@ export default async function GuidePage({ params }: PageProps) {
           </p>
         </header>
 
-        <figure className="guide-figure section-shell">
-          <img src={guide.image.src} alt={guide.image.alt} width={1600} height={1200} />
-        </figure>
+        {looks.length ? (
+          <section className="guide-looks section-shell" aria-label="스타일 참고 사진 비교">
+            {looks.map((look, i) => (
+              <figure key={look.src}>
+                <Image src={look.src} alt={look.alt} width={600} height={800}
+                  sizes="(max-width: 900px) 46vw, 425px" loading="eager" />
+                <figcaption>
+                  <span>0{i + 1}　/　{look.title}</span>
+                  <p>{look.note}</p>
+                </figcaption>
+              </figure>
+            ))}
+            <p>페이브헤어 스타일 참고 이미지입니다. 모발 상태와 손질에 따라 실제 모습은 달라질 수 있어요.</p>
+          </section>
+        ) : (
+          <figure className="guide-figure section-shell">
+            <img src={guide.image.src} alt={guide.image.alt} width={1600} height={1200} />
+          </figure>
+        )}
 
         <div className="guide-body">
           <aside className="guide-summary" aria-label="핵심 요약">

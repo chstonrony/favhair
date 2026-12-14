@@ -63,6 +63,7 @@ export default function Services() {
               <h3>{s.question}</h3>
               <p>{s.answer}</p>
               <div className="advice-links">
+                {s.comparison && <Link href={`/guide/${s.comparison}`}>{s.compareLabel} ↗</Link>}
                 <Link href={`/guide/${s.guide}`}>{s.more} ↗</Link>
                 <a href={`#prices-${s.id}`}>가격 보기 ↓</a>
               </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const PAGE_URL = `${SITE_URL}/guide`;
 const DESCRIPTION =
-  "남양주 호평동 미용실 페이브헤어가 정리한 헤어 가이드. 펌과 염색 후 관리, 볼륨매직과 매직세팅펌 차이, 다운펌 주기, 레이어드컷, 평내호평역에서 오시는 길과 주차를 안내합니다.";
+  "남양주 호평동 미용실 페이브헤어가 정리한 헤어 가이드. 펌과 염색 후 관리, 볼륨매직과 매직세팅펌 차이, 남자 커트와 다운펌, 뿌리염색과 전체염색 가격, 레이어드컷, 평내호평역에서 오시는 길과 주차를 안내합니다.";
 
 export const metadata: Metadata = {
   title: { absolute: "헤어 가이드 | 호평동 미용실 페이브헤어" },

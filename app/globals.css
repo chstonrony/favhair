@@ -546,3 +546,20 @@ footer > p { margin: 54px 0 90px; font-size: 10px; letter-spacing: .35em; }
 .guide-options a { padding-block: 5px; text-decoration: underline; text-underline-offset: 5px; }
 .home-editorial .visit-grid .link-row { flex-wrap: wrap; }
 .home-editorial .style-section > .text-link { margin-top: 30px; font-size: 14px; letter-spacing: 0; }
+
+.guide-looks.section-shell {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(14px, 3vw, 40px);
+  max-width: 890px; margin: 0 auto 64px; word-break: keep-all; overflow-wrap: anywhere;
+}
+.guide-looks img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: center 45%; }
+.guide-looks figcaption span { display: block; margin: 18px 0 8px; font-size: clamp(14px, 1.6vw, 18px); font-weight: 500; letter-spacing: -.035em; }
+.guide-looks figcaption p { color: #4b4b44; line-height: 1.8; font-size: 15px; }
+.guide-looks > p { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; color: #62625b; font-size: 13px; line-height: 1.7; }
+@media (max-width: 600px) {
+  .guide-looks.section-shell { width: calc(100% - 40px); margin-bottom: 42px; row-gap: 16px; }
+  .guide-looks figcaption p { font-size: 13.5px; }
+  .guide-looks figcaption span { margin: 12px 0 6px; }
+  .guide-hero { padding-block: 32px; }
+  .guide-hero .guide-breadcrumb, .guide-hero .guide-eyebrow { margin-bottom: 18px; }
+  .guide-hero .guide-lead, .guide-hero .guide-meta { margin-top: 18px; }
+}
