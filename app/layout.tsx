@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   verification: {
     google: "qxDeRFyYPs1GawJB0ThgtCqfzWgmC4zkEQmspA4k9-0",
     other: {
+      "msvalidate.01": "B82A2F555F04ADB360CCA4C0B11CEC64",
       "naver-site-verification": "23c4360480caa896d94465b393eaa78c3d271410",
     },
   },
