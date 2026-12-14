@@ -140,7 +140,8 @@ export default async function GuidePage({ params }: PageProps) {
             <Link href={service ? `/services#${service.id}` : "/services"}>
               {service ? `${service.title} 상담 안내` : "페이브헤어 시술 메뉴"} ↗
             </Link>
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer">가격과 예약 시간 확인 ↗</a>
+            <Link href={service ? `/services#prices-${service.id}` : "/services#prices"}>기본가격과 추가요금 ↗</Link>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer">네이버 예약 시간 확인 ↗</a>
           </div>
           <p className="guide-meta">
             <span>페이브헤어</span>

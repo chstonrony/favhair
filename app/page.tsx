@@ -4,6 +4,7 @@ import StyleGallery from "./components/StyleGallery";
 import { guides, BOOKING_URL, KAKAO_URL, SITE_URL, MAP_URL } from "./lib/guides";
 import { catalog, GOOGLE_MAP, INSTAGRAM_URL, PLACE_URL, SALON_ID, salonAddress } from "./lib/salon";
 import { customerReviews } from "./lib/reviews";
+import { DAANGN_URL } from "./lib/channels";
 import { visitQuestions } from "./lib/visit-questions";
 import Link from "next/link";
 
@@ -60,7 +61,7 @@ const structuredData = {
   "@type": "HairSalon",
   "@id": SALON_ID,
   name: "페이브헤어",
-  alternateName: ["FAV HAIR", "페이브 헤어"],
+  alternateName: ["FAV HAIR", "페이브 헤어", "페이브헤어 호평"],
   description: "남양주 호평동, 평내호평역 인근 헤어살롱. 소정 원장과 민서 실장이 커트, 펌, 볼륨매직과 염색을 상담합니다.",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og.png`,
@@ -81,7 +82,7 @@ const structuredData = {
     opens: "10:00",
     closes: "19:00",
   }],
-  sameAs: [PLACE_URL, GOOGLE_MAP, KAKAO_URL, BLOG_URL, INSTAGRAM_URL],
+  sameAs: [PLACE_URL, GOOGLE_MAP, KAKAO_URL, BLOG_URL, INSTAGRAM_URL, DAANGN_URL],
   potentialAction: {
     "@type": "ReserveAction",
     target: { "@type": "EntryPoint", urlTemplate: BOOKING_URL, inLanguage: "ko-KR" },
@@ -246,7 +247,7 @@ export default function Home() {
           </div>
         </div>
         <StyleGallery styles={styles} />
-        <Link className="text-link" href="/services">시술 메뉴와 가격 확인 방법 <span aria-hidden="true">↗</span></Link>
+        <Link className="text-link" href="/services">시술 메뉴와 디자이너별 가격표 <span aria-hidden="true">↗</span></Link>
       </section>
 
       <section className="space-section" id="space">
@@ -341,7 +342,7 @@ export default function Home() {
         <div className="visit-grid">
           <article>
             <p className="visit-label">ADDRESS</p>
-            <p>경기 남양주시 늘을2로 26<br />메인시네마타워 203-1호</p>
+            <p>경기 남양주시 늘을2로 26<br />메인시네마타워 2층 203-1호</p>
             <p className="visit-note">남양주 호평동 · 평내호평역 1번 출구에서 254m</p>
             <div className="link-row">
               <a href={MAP_URL} target="_blank" rel="noreferrer">네이버 지도 ↗</a>
@@ -352,13 +353,14 @@ export default function Home() {
           <article>
             <p className="visit-label">OPENING HOURS</p>
             <p>매일 10:00 — 19:00</p>
-            <p className="visit-note">주차는 건물 뒤편 일방통행 진입 후<br />오른쪽 첫 번째 건물 주차장을 이용해 주세요.</p>
+            <p className="visit-note">건물 지하와 뒤편에 주차할 수 있습니다.<br />지하주차장 주차권은 매장에서 드립니다.</p>
           </article>
           <article>
             <p className="visit-label">CONTACT</p>
             <a className="phone-number" href="tel:031-511-7345">031. 511. 7345</a>
             <div className="link-row stacked">
               <a href={KAKAO_URL} target="_blank" rel="noreferrer">카카오 문의 ↗</a>
+              <a href={DAANGN_URL} target="_blank" rel="noreferrer">당근에서 매장 소식 보기 ↗</a>
               <a href="sms:01025634639">문자 문의 ↗</a>
             </div>
           </article>

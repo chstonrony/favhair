@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { GuideFooter, GuideHeader } from "../components/GuideChrome";
 import { BOOKING_URL, PHONE_HREF, SITE_URL } from "../lib/guides";
+import { DAANGN_URL, PRICE_URL, PLACE_URL } from "../lib/channels";
+import { checked, prices, won } from "../lib/prices";
 import { catalog, GOOGLE_MAP, MENU_URL, MENU_UPDATED, SALON_ID, salonAddress, services } from "../lib/salon";
 import "./services.css";
 
-const title = "호평동 페이브헤어 시술 메뉴 · 가격 확인과 예약";
-const description = "평내호평역 1번 출구에서 254m, 남양주 호평동 페이브헤어의 커트·다운펌·레이어드펌·볼륨매직·염색을 비교하고 네이버 예약에서 디자이너별 가격과 시간을 확인하세요.";
+const title = "호평동 미용실 페이브헤어 가격표 | 커트·다운펌·볼륨매직·염색";
+const description = "남양주 평내호평역 페이브헤어의 커트와 펌, 매직, 염색 기본가격을 살펴보세요. 민서 실장과 소정 원장의 시술비, 샴푸 포함 여부, 다운펌 범위와 기장 추가요금을 비교할 수 있습니다.";
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: MENU_URL },
   openGraph: {
@@ -20,7 +22,13 @@ const data = {
   "@id": MENU_URL, url: MENU_URL, name: title, description, inLanguage: "ko-KR",
   dateModified: MENU_UPDATED, isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@type": "HairSalon", "@id": SALON_ID, name: "페이브헤어", url: `${SITE_URL}/`,
-    address: salonAddress,
+    address: salonAddress, telephone: "+82-31-511-7345", hasMap: GOOGLE_MAP,
+    sameAs: [PLACE_URL, DAANGN_URL, GOOGLE_MAP],
+    makesOffer: prices.flatMap(({ id, rows }) => rows.map(([name, amount]) => ({
+      "@type": "Offer", url: MENU_URL + "#prices-" + id,
+      itemOffered: { "@type": "Service", name, provider: { "@id": SALON_ID } },
+      priceSpecification: { "@type": "PriceSpecification", minPrice: amount, priceCurrency: "KRW" },
+    }))),
     hasOfferCatalog: { "@id": catalog["@id"] } },
   mainEntity: catalog,
 };
@@ -32,12 +40,13 @@ export default function Services() {
       <GuideHeader />
       <header className="guide-index-hero section-shell">
         <p className="guide-eyebrow">FAV HAIR · SERVICES</p>
-        <h1>페이브헤어 시술 메뉴</h1>
+        <h1>페이브헤어 시술 메뉴와 가격표</h1>
         <p className="guide-lead">남양주 호평동, 평내호평역 1번 출구에서 254m 거리에 있습니다.
           평소 머리를 손질할 때 가장 불편한 점부터 떠올려 보세요. 어떤 시술을 예약하면 좋을지 함께 살펴볼게요.</p>
         <nav aria-label="시술별 바로가기" className="menu-index">
           {services.map(s => <a key={s.id} href={`#${s.id}`}>{s.shortName}</a>)}
-          <a href="#booking">가격과 예약 ↓</a>
+          <a href="#prices">가격표 ↓</a>
+          <a href="#booking">예약 ↓</a>
         </nav>
       </header>
       <div className="section-shell menu-list" id="menu">
@@ -53,14 +62,41 @@ export default function Services() {
             <div className="menu-advice">
               <h3>{s.question}</h3>
               <p>{s.answer}</p>
-              <Link href={`/guide/${s.guide}`}>{s.more} ↗</Link>
+              <div className="advice-links">
+                <Link href={`/guide/${s.guide}`}>{s.more} ↗</Link>
+                <a href={`#prices-${s.id}`}>가격 보기 ↓</a>
+              </div>
             </div>
           </section>
         ))}
       </div>
+      <section className="section-shell menu-visit price-sheet" id="prices" aria-labelledby="price-title">
+        <p className="guide-eyebrow">PRICE LIST</p>
+        <h2 id="price-title">시술별 기본가격</h2>
+        <p>두 분의 가격이 따로 공개된 메뉴는 나란히 적었습니다. 금액이 하나인 메뉴는 시작가예요.
+          샴푸를 원하시거나 다운펌을 뒷머리까지 하신다면 해당 메뉴를 골라 주세요.</p>
+        <p>여성 일반펌, 세팅디지털펌, 볼륨매직, 매직세팅펌, 전체염색 등은 어깨 아래 20,000원, 가슴 아래 40,000원의 기장 추가요금이 있습니다.
+          약제와 시술 범위에 따라 달라질 수 있어 최종 금액은 예약 전에 확인해 주세요.</p>
+        <div className="price-grid">
+          {prices.map(group => (
+            <table key={group.id} id={`prices-${group.id}`}>
+              <caption>{group.title}</caption>
+              <thead><tr><th scope="col">시술</th><th scope="col">민서 실장</th><th scope="col">소정 원장</th></tr></thead>
+              <tbody>{group.rows.map(([name, amount, director]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  {director === undefined ? <td colSpan={2}>{won(amount)}부터</td>
+                    : <><td>{won(amount)}</td><td>{won(director)}</td></>}
+                </tr>
+              ))}</tbody>
+            </table>
+          ))}
+        </div>
+        <p className="price-sources"><time dateTime={checked}>{checked.replaceAll("-", ". ")}</time> 확인　·　<a href={PRICE_URL} target="_blank" rel="noreferrer">네이버 가격표 ↗</a>　·　<a href={DAANGN_URL} target="_blank" rel="noreferrer">당근 매장 가격표 ↗</a></p>
+      </section>
       <section className="section-shell menu-visit" id="booking">
-        <p className="guide-eyebrow">PRICE &amp; RESERVATION</p>
-        <h2>가격과 예약 가능 시간</h2>
+        <p className="guide-eyebrow">RESERVATION</p>
+        <h2>디자이너와 예약 시간 선택</h2>
         <p>네이버 예약에서 소정 대표원장 또는 민서 실장을 선택하면 시술별 가격과 가능한 시간을 볼 수 있어요.
           모발 길이에 따라 금액이 달라질 수 있습니다. 메뉴 선택이 어렵다면 <a href={PHONE_HREF}>031-511-7345</a>로 문의해 주세요.</p>
         <p>매일 10:00~19:00 · 경기 남양주시 늘을2로 26 메인시네마타워 2층 203-1호</p>
