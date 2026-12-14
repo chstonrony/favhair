@@ -27,7 +27,8 @@ const urlList = paths.map(path => {
 });
 await Promise.all(urlList.map(async url => {
   const html = await get(url);
-  assert(html.includes('rel="canonical" href="' + url + '"'), url);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+  assert(canonical && new URL(canonical).href === url, url);
 }));
 const response = await fetch("https://api.indexnow.org/indexnow", {
   method: "POST", redirect: "error", signal: AbortSignal.timeout(25000),
