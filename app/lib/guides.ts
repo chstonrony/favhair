@@ -1,3 +1,4 @@
+import { SOJEONG_BOOKING } from "./channels";
 import { fee } from "./prices";
 import { getExamples } from "./style-examples";
 
@@ -161,7 +162,7 @@ export const guides: Guide[] = [
     sources: [],
     related: ["layered-cut", "perm-aftercare", "color-aftercare"],
     published: "2026-11-24",
-    updated: "2026-12-15",
+    updated: "2026-12-16",
   },
   {
     slug: "signature-perms",
@@ -199,7 +200,7 @@ export const guides: Guide[] = [
       {
         id: "booking", label: "03 · CONSULTATION", heading: "소정 대표원장에게 펌을 예약하려면",
         blocks: [
-          { type: "p", text: "호평동 페이브헤어의 [네이버 예약 화면](https://m.place.naver.com/hairshop/12857507/stylist)에서 소정 대표원장을 선택하세요. 시그니처 스타일 이름과 예약 메뉴명이 다를 수 있습니다. 어떤 메뉴를 골라야 할지 어렵다면 031-511-7345로 문의해 주세요." },
+          { type: "p", text: `[소정 원장 네이버 예약](${SOJEONG_BOOKING})에서 가능한 날짜와 시간을 확인하세요. 원하는 스타일과 현재 머리 길이를 알려 주시면 예약 메뉴와 예상 금액을 안내해 드려요. [카카오톡](${KAKAO_URL})이나 031-511-7345로 문의해 주세요.` },
           { type: "note", text: "예약 요청 예시 — 지금은 쇄골 아래 길이예요. 평소에는 묶고 주말에는 풀어요. 턱 아래부터 굵은 웨이브를 넣고 싶은데, 반년 전에 매직을 했어요." },
         ],
       },
@@ -211,7 +212,7 @@ export const guides: Guide[] = [
     ],
     sources: [],
     related: ["layered-cut", "volume-magic-vs-magic-setting", "perm-aftercare"],
-    published: "2026-12-13", updated: "2026-12-15",
+    published: "2026-12-13", updated: "2026-12-16",
   },
   {
     slug: "perm-aftercare",
@@ -548,7 +549,7 @@ export const guides: Guide[] = [
               "평소 커트는 몇 주마다 하는지",
             ],
           },
-          { type: "p", text: "이 세 가지를 알면 눌러야 할 자리와 다음 날짜를 함께 정하기 쉽습니다. 예약은 [네이버 예약](https://m.place.naver.com/hairshop/12857507/stylist)에서 하실 수 있습니다." },
+          { type: "p", text: "이 세 가지를 알면 눌러야 할 자리와 다음 날짜를 함께 정하기 쉽습니다. [디자이너별 예약과 다운펌 가격](/guide/down-perm-cycle#choose-stylist)을 비교해 보세요." },
         ],
       },
     ],
@@ -560,7 +561,7 @@ export const guides: Guide[] = [
     sources: [AAD_HEALTHY],
     related: ["mens-haircut", "perm-aftercare", "visit-parking-booking", "layered-cut"],
     published: "2026-11-24",
-    updated: "2026-12-15",
+    updated: "2026-12-16",
   },
   {
     slug: "layered-cut",
@@ -672,8 +673,8 @@ export const guides: Guide[] = [
     slug: "mens-haircut",
     category: "MEN’S HAIR",
     title: "댄디컷과 리젠트컷, 아침에 앞머리를 어떻게 하세요?",
-    metaTitle: "호평동 남자 커트 가격과 스타일 비교, 댄디컷·리젠트컷·다운펌",
-    description: `평내호평역 페이브헤어의 남성컷은 민서 실장 ${fee("남성컷")}, 소정 원장 ${fee("남성컷", true)}입니다. 댄디컷과 리젠트컷 사진을 비교하고 옆머리 다운펌이 필요한 경우를 알아보세요.`,
+    metaTitle: "호평동 남자머리 스타일 비교와 남자 커트·다운펌 가격",
+    description: `평내호평역 페이브헤어의 남성컷은 민서 실장 ${fee("남성컷")}, 소정 원장 ${fee("남성컷", true)}입니다. 댄디컷과 리젠트컷 사진을 비교하고 다운펌 범위별 가격과 네이버 예약 메뉴를 확인하세요.`,
     lead: "앞머리를 내려도 자연스러웠으면 한다면 댄디컷, 이마를 드러내고 귀 주변을 깔끔하게 정리하고 싶다면 리젠트컷부터 살펴보세요. 평소 안경을 쓰신다면 안경을 쓴 채로 옆선을 확인해 보세요.",
     image: getExamples("mens-haircut")[0],
     summary: [
@@ -701,13 +702,27 @@ export const guides: Guide[] = [
         ],
       },
       {
-        id: "price", label: "03 · PRICE", heading: "페이브헤어 남자 커트와 다운펌 가격",
+        id: "naver-styles", label: "03 · STYLE", heading: "앞머리를 내릴까요, 넘길까요?",
+        blocks: [
+          { type: "p", text: "민서 실장의 남자머리 사진 세 장을 골랐어요. 앞머리가 눈썹에 얼마나 가까운지, 귀 위에 머리카락이 얼마나 남는지 비교해 보세요." },
+          { type: "list", items: [
+            "[크롭컷과 다운펌](https://m.place.naver.com/hairshop/12857507/styleInfo/101186939?gender=m) · 앞머리를 짧게 내려 이마에 가볍게 닿는 길이를 원할 때",
+            "[애즈펌과 다운펌](https://m.place.naver.com/hairshop/12857507/styleInfo/100350327?gender=m) · 눈썹 가까이 길이를 남겨 가르마 양쪽으로 부드럽게 넘기고 싶을 때",
+            "[소프트 아이비리그컷과 다운펌](https://m.place.naver.com/hairshop/12857507/styleInfo/100350328) · 이마를 살짝 드러내고 귀 위는 짧게 정리하고 싶을 때",
+          ] },
+          { type: "p", text: "사진에서 예약을 누르면 민서 실장 예약창으로 연결돼요. 소정 원장의 [댄디가르마펌](https://m.place.naver.com/hairshop/12857507/styleInfo/101156967?gender=m)과 [가일펌](https://m.place.naver.com/hairshop/12857507/styleInfo/101156968?gender=m)도 비교해 보세요." },
+        ],
+      },
+      {
+        id: "price", label: "04 · PRICE", heading: "페이브헤어 남자 커트와 다운펌 가격",
         blocks: [
           { type: "table", head: ["예약 메뉴", "기본가격"], rows: [
             ["남성컷", `민서 실장 ${fee("남성컷")} · 소정 원장 ${fee("남성컷", true)}`],
-            ...["다운펌 + 컷", "다운펌 + 컷 (옆·뒤)", "다운펌 + 컷 (전체)"].map(name => [name, fee(name) + "부터"]),
+            ["다운펌 + 컷 (옆)", fee("다운펌 + 컷")],
+            ["다운펌 + 컷 (옆·뒤)", fee("다운펌 + 컷 (옆·뒤)")],
+            ["다운펌 + 컷 (전체)", fee("다운펌 + 컷 (전체)")],
           ] },
-          { type: "p", text: "다운펌과 컷이 함께 적힌 메뉴는 커트가 포함된 금액입니다. 예약 전 [시술별 가격표](/services#prices-down-perm)에서 메뉴와 담당자를 확인하세요." },
+          { type: "p", text: `애즈펌이나 가일펌을 원한다면 ‘펌’ 탭에서 ‘남성 디자인펌’을 선택하세요. 디자인컷 포함 민서 실장 ${fee("남성 디자인펌")}, 소정 원장 ${fee("남성 디자인펌", true)}입니다. 다운펌도 함께 받으실 때는 총금액을 먼저 확인해 주세요.` },
         ],
       },
     ],
@@ -716,7 +731,7 @@ export const guides: Guide[] = [
       { q: "리젠트컷을 상담할 때 어떤 사진이 도움이 되나요?", a: "원하는 앞머리 높이가 보이는 정면 사진과 귀 주위 길이가 보이는 옆모습을 함께 고르세요. 평소 제품을 사용하는지도 알려 주시면 좋아요." },
     ],
     sources: [], related: ["down-perm-cycle", "visit-parking-booking"],
-    published: "2026-12-15", updated: "2026-12-15",
+    published: "2026-12-15", updated: "2026-12-16",
   },
   {
     slug: "roots-or-full-color",

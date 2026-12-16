@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getExamples } from "../../lib/style-examples";
 import { notFound } from "next/navigation";
 import { GuideFooter, GuideHeader, renderInline } from "../../components/GuideChrome";
+import { GuideBooking } from "../../components/GuideBooking";
 import { BOOKING_URL, MAP_URL, SITE_URL, getGuide, guides, type GuideBlock } from "../../lib/guides";
 import Link from "next/link";
 import { MENU_URL, SALON_ID, services, salonAddress } from "../../lib/salon";
@@ -79,6 +80,7 @@ export default async function GuidePage({ params }: PageProps) {
   const url = `${SITE_URL}/guide/${guide.slug}`;
   const service = services.find(item => item.guide === slug || item.comparison === slug);
   const looks = getExamples(slug);
+  const showBooking = ["signature-perms", "mens-haircut", "down-perm-cycle", "visit-parking-booking"].includes(slug);
   const related = guide.related.map(getGuide).filter((item) => item !== undefined);
   const structuredData = [
     {
@@ -148,7 +150,9 @@ export default async function GuidePage({ params }: PageProps) {
               {service ? `${service.title} 상담 안내` : "페이브헤어 시술 메뉴"} ↗
             </Link>
             <Link href={service ? `/services#prices-${service.id}` : "/services#prices"}>기본가격과 추가요금 ↗</Link>
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer">네이버 예약 시간 확인 ↗</a>
+            {showBooking ? (
+              <a href="#choose-stylist">{slug === "signature-perms" ? "소정 원장 예약 안내" : "디자이너별 가격과 예약"} ↓</a>
+            ) : <a href={BOOKING_URL} target="_blank" rel="noreferrer">네이버 예약 시간 확인 ↗</a>}
           </div>
           <p className="guide-meta">
             <span>페이브헤어</span>
@@ -176,6 +180,7 @@ export default async function GuidePage({ params }: PageProps) {
           </figure>
         )}
 
+        {showBooking && <GuideBooking slug={slug} />}
         <div className="guide-body">
           <aside className="guide-summary" aria-label="핵심 요약">
             <p>먼저 읽는 요약</p>

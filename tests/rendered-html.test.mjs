@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-async function render() {
+async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    new Request(new URL(path, "http://localhost/"), { headers: { accept: "text/html" } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -39,4 +39,32 @@ test("server-renders the FAV HAIR trust story", async () => {
   assert.match(html, /rel="canonical" href="https:\/\/www\.favhair\.co\.kr\/"/);
   assert.match(html, /"@type":"HairSalon"/);
   assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton/);
+});
+
+test("booking guides link to the right live calendars and publish only confirmed prices", async () => {
+  for (const slug of ["visit-parking-booking", "signature-perms", "mens-haircut", "down-perm-cycle"]) {
+    const response = await render("/guide/" + slug);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const panel = html.match(/<section id="choose-stylist"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(panel, slug);
+    assert.ok(html.includes('href="#choose-stylist"'));
+    assert.ok(panel.includes('items/5446852?area=ple"') && panel.includes("소정 원장"));
+    assert.ok(!panel.includes("startDate="));
+    if (slug === "signature-perms") {
+      assert.doesNotMatch(panel, /5446859|[0-9],000원/);
+    } else {
+      assert.ok(panel.includes('items/5446859?area=ple"') && panel.includes("민서 실장"));
+      assert.match(panel, /20,000원/);
+      assert.match(panel, /22,000원/);
+      if (slug !== "visit-parking-booking") {
+        for (const price of ["40,000원", "50,000원", "60,000원"]) assert.ok(panel.includes(price));
+      }
+    }
+    if (slug === "mens-haircut") {
+      for (const id of ["101186939","100350327","100350328","101156967","101156968"]) {
+        assert.ok(html.includes("/styleInfo/" + id));
+      }
+    }
+  }
 });
