@@ -69,6 +69,17 @@ test("booking guides link to the right live calendars and publish only confirmed
   }
 });
 
+test("layered cut guide distinguishes perm examples from cut-only bookings", async () => {
+  const html = await (await render("/guide/layered-cut")).text();
+  const section = html.match(/<section id="where"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  for (const id of ["101562801", "101562802"]) {
+    assert.ok(section.includes('href="https://m.place.naver.com/hairshop/12857507/styleInfo/' + id + '"'));
+  }
+  assert.match(section, /둘 다 펌/);
+  assert.match(section, /커트만 원하시면/);
+});
+
 test("menu and three comparison guides match both Naver calendars", async () => {
   const menu = await (await render("/services")).text();
   for (const [slug, labels] of Object.entries({

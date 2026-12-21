@@ -601,6 +601,15 @@ export const guides: Guide[] = [
               ["광대 근처", "움직임이 가장 크고 손질이 조금 더 필요합니다", "드라이나 고데기를 자주 쓸 때"],
             ],
           },
+          { type: "p", text: "층을 낸 뒤 어떤 컬을 더할지 궁금하다면 페이브헤어 네이버 플레이스의 두 시술 사진을 비교해 보세요. 둘 다 펌을 함께 한 스타일이에요." },
+          {
+            type: "list",
+            items: [
+              "[턱선부터 안으로 감기는 C컬](https://m.place.naver.com/hairshop/12857507/styleInfo/101562801) · 얇은 앞머리와 턱 옆의 짧은 층이 어떻게 이어지는지 보세요.",
+              "[옆머리에 굵은 웨이브를 더한 CS컬](https://m.place.naver.com/hairshop/12857507/styleInfo/101562802) · 볼 옆의 S컬이 머리끝에서 안쪽으로 말리는 부분을 보세요.",
+            ],
+          },
+          { type: "p", text: "커트만 원하시면 사진에서 마음에 드는 층의 위치를 짚어 주세요. 머리를 자주 묶는다면 평소처럼 한 번 묶어 보여 주셔도 좋아요." },
         ],
       },
       {
@@ -667,7 +676,7 @@ export const guides: Guide[] = [
     sources: [AAD_HEALTHY],
     related: ["perm-aftercare", "volume-magic-vs-magic-setting", "visit-parking-booking"],
     published: "2026-11-24",
-    updated: "2026-12-21",
+    updated: "2026-12-22",
   },
   {
     slug: "mens-haircut",
