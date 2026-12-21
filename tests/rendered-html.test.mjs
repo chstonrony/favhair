@@ -68,3 +68,19 @@ test("booking guides link to the right live calendars and publish only confirmed
     }
   }
 });
+
+test("menu and three comparison guides match both Naver calendars", async () => {
+  const menu = await (await render("/services")).text();
+  for (const [slug, labels] of Object.entries({
+    "layered-cut": ["여성 디자인컷", "32,000원", "33,000원", "여성컷 + 샴푸", "27,000원", "30,000원"],
+    "volume-magic-vs-magic-setting": ["매직 디지털/세팅펌", "120,000원", "140,000원", "150,000원", "90,000원"],
+    "roots-or-full-color": ["3cm 이내", "숏컷", "70,000원", "단발", "80,000원", "55,000원", "남성뿌염+컷"],
+  })) {
+    assert.ok(menu.includes('href="/guide/' + slug + '#choose-stylist"'), slug);
+    const html = await (await render("/guide/" + slug)).text();
+    const panel = html.match(/<section id="choose-stylist"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(panel, slug);
+    for (const label of [...labels, "5446852?area=ple", "5446859?area=ple"]) assert.ok(panel.includes(label), label);
+    assert.doesNotMatch(panel, /startDate=|다운펌\+컷트/);
+  }
+});

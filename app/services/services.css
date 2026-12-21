@@ -36,3 +36,6 @@
   .menu-visit { padding-block: 54px 110px; }
   .menu-index, .menu-visit .link-row { gap: 8px 18px; }
 }
+
+.price-grid tfoot td { padding: 0; border: 0; text-align: left; }
+.price-grid tfoot a { display: inline-flex; align-items: center; min-height: 44px; color: #344433; text-decoration: underline; text-underline-offset: 5px; white-space: normal; }

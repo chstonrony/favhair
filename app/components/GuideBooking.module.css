@@ -18,3 +18,10 @@
 .choices small { color: #e3eadf; font-size: 13px; line-height: 1.55; }
 .contact { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
 .contact a { display: flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; }
+
+.prices { width: 100%; border-collapse: collapse; margin-block: 16px; table-layout: fixed; font-size: clamp(13px, 3.5vw, 15px); }
+.prices th, .prices td { text-align: right; padding-block: 11px; font-weight: 400; line-height: 1.55; border-bottom: 1px solid var(--line); }
+.prices thead th { color: #495d46; font-size: 13px; background: #f4f5ef; padding-inline: 5px; }
+.prices th:first-child { width: 40%; text-align: left; word-break: keep-all; padding-right: 7px; }
+.prices td { font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.025em; }
+@media (max-width: 360px) { .prices td, .prices thead th { font-size: 12px; } }

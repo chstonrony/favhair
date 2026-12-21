@@ -1,6 +1,6 @@
-// Naver Place base menu + Daangn's stylist breakdown, checked 2026-12-14.
+// Naver Place and Daangn base menus, with lengths and inclusions from both Naver booking pages.
 // Only split prices by stylist where the salon publishes both figures.
-export const checked = "2026-12-14";
+export const checked = "2026-12-21";
 type Line = [name: string, ...amounts: [from: number] | [minseo: number, sojeong: number]];
 type Group = { id: string; title: string; rows: Line[] };
 export const prices: Group[] = [
@@ -17,10 +17,11 @@ export const prices: Group[] = [
     ["여성 일반펌", 80000], ["세팅디지털펌", 100000, 120000],
   ] },
   { id: "magic", title: "매직", rows: [
-    ["뿌리매직", 100000], ["볼륨매직", 120000, 140000], ["매직세팅펌", 140000, 150000],
+    ["뿌리매직", 100000, 100000], ["남성 볼륨매직", 90000, 100000], ["볼륨매직", 120000, 140000], ["매직세팅펌", 140000, 150000],
   ] },
   { id: "color", title: "염색", rows: [
-    ["뿌리염색", 50000], ["전체염색", 80000],
+    ["여성 뿌리염색 (3cm 이내)", 50000, 50000], ["여성 전체염색 (숏컷)", 70000, 70000], ["여성 전체염색 (단발)", 80000, 80000],
+    ["남성 뿌리염색 + 컷", 55000, 60000], ["남성 전체염색 + 컷", 65000, 70000],
   ] },
 ];
 

@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     siteName: "페이브헤어 FAV HAIR", images: [`${SITE_URL}/assets/guide/salon-hero.jpg`],
   },
 };
+const bookingGuide = new Map(services.map(service => [
+  service.id, service.id === "color" && service.comparison ? service.comparison : service.guide,
+]));
 const data = {
   "@context": "https://schema.org", "@type": "CollectionPage",
   "@id": MENU_URL, url: MENU_URL, name: title, description, inLanguage: "ko-KR",
@@ -74,8 +77,8 @@ export default function Services() {
       <section className="section-shell menu-visit price-sheet" id="prices" aria-labelledby="price-title">
         <p className="guide-eyebrow">PRICE LIST</p>
         <h2 id="price-title">시술별 기본가격</h2>
-        <p>두 분의 가격이 따로 공개된 메뉴는 나란히 적었습니다. 금액이 하나인 메뉴는 시작가예요.
-          샴푸를 원하시거나 다운펌을 뒷머리까지 하신다면 해당 메뉴를 골라 주세요.</p>
+        <p>디자이너별 기본가격입니다. 금액이 하나인 메뉴는 시작가예요.
+          여성 염색에 커트를 추가하실 땐 예약 요청사항에 적어 주세요. 커트 비용은 별도예요.</p>
         <p>여성 일반펌, 세팅디지털펌, 볼륨매직, 매직세팅펌, 전체염색 등은 어깨 아래 20,000원, 가슴 아래 40,000원의 기장 추가요금이 있습니다.
           약제와 시술 범위에 따라 달라질 수 있어 최종 금액은 예약 전에 확인해 주세요.</p>
         <div className="price-grid">
@@ -90,6 +93,11 @@ export default function Services() {
                     : <><td>{won(amount)}</td><td>{won(director)}</td></>}
                 </tr>
               ))}</tbody>
+              {bookingGuide.has(group.id) && <tfoot><tr><td colSpan={3}>
+                <Link href={`/guide/${bookingGuide.get(group.id)}#choose-stylist`}>
+                  {group.id === "perm" ? "소정 원장 시그니처 펌 안내" : group.title + " 예약 메뉴와 일정 보기"} ↗
+                </Link>
+              </td></tr></tfoot>}
             </table>
           ))}
         </div>

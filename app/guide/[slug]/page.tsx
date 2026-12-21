@@ -80,7 +80,7 @@ export default async function GuidePage({ params }: PageProps) {
   const url = `${SITE_URL}/guide/${guide.slug}`;
   const service = services.find(item => item.guide === slug || item.comparison === slug);
   const looks = getExamples(slug);
-  const showBooking = ["signature-perms", "mens-haircut", "down-perm-cycle", "visit-parking-booking"].includes(slug);
+  const showBooking = ["signature-perms", "mens-haircut", "down-perm-cycle", "visit-parking-booking", "volume-magic-vs-magic-setting", "layered-cut", "roots-or-full-color"].includes(slug);
   const related = guide.related.map(getGuide).filter((item) => item !== undefined);
   const structuredData = [
     {
