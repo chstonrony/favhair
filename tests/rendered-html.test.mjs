@@ -69,6 +69,22 @@ test("booking guides link to the right live calendars and publish only confirmed
   }
 });
 
+test("women's style links match the adjacent Naver calendars", async () => {
+  for (const [slug, examples] of Object.entries({
+    "visit-parking-booking": ["101481084", "101346010"],
+    "layered-cut": ["101481083", "101383499"],
+  })) {
+    const html = await (await render("/guide/" + slug)).text();
+    const panel = html.match(/<section id="choose-stylist"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(panel);
+    const links = Array.from(panel.matchAll(/href="(https:\/\/m\.(?:place|booking)\.naver\.com\/[^"]+)"/g), m => m[1]);
+    assert.deepEqual(links, ["5446859","5446852"].flatMap((id,i) => [
+      "https://m.booking.naver.com/booking/13/bizes/1019974/items/" + id + "?area=ple",
+      "https://m.place.naver.com/hairshop/12857507/styleInfo/" + examples[i],
+    ]));
+  }
+});
+
 test("layered cut guide distinguishes perm examples from cut-only bookings", async () => {
   const html = await (await render("/guide/layered-cut")).text();
   const section = html.match(/<section id="where"[\s\S]*?<\/section>/)?.[0];

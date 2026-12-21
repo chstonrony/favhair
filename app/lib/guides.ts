@@ -162,7 +162,7 @@ export const guides: Guide[] = [
     sources: [],
     related: ["layered-cut", "perm-aftercare", "color-aftercare"],
     published: "2026-11-24",
-    updated: "2026-12-16",
+    updated: "2026-12-22",
   },
   {
     slug: "signature-perms",

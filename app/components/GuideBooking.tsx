@@ -3,6 +3,18 @@ import { STYLISTS } from "../lib/channels";
 import { fee } from "../lib/prices";
 import styles from "./GuideBooking.module.css";
 
+// Each public style's booking button was checked against its stylist's calendar.
+const naverLooks: Partial<Record<string, Record<string, [string, string]>>> = {
+  "visit-parking-booking": {
+    "민서 실장": ["페이스라인 허쉬컷", "101481084"],
+    "소정 원장": ["에어리 태슬컷", "101346010"],
+  },
+  "layered-cut": {
+    "민서 실장": ["롱 글램 웨이브펌", "101481083"],
+    "소정 원장": ["리본 미디펌", "101383499"],
+  },
+};
+
 const comparisons: Partial<Record<string, {
   heading: string;
   help: string;
@@ -74,14 +86,25 @@ export function GuideBooking({ slug }: { slug: string }) {
         </>
       )}
       <div className={styles.choices}>
-        {STYLISTS.filter(person => !signature || person.director).map(({ name, url, closed, director }) => (
-          <a key={name} href={url} target="_blank" rel="noreferrer">
-            <strong>{name} 예약 <span aria-hidden="true">↗</span></strong>
-            <small>{comparison || signature ? "네이버에서 시간 확인" : first
-              ? `남성컷 ${fee("남성컷", director)} · 여성컷 ${fee("여성컷", director)}`
-              : `남성컷 ${fee("남성컷", director)}`} · {closed} 휴무</small>
-          </a>
-        ))}
+        {STYLISTS.filter(person => !signature || person.director).map(({ name, url, closed, director }) => {
+          const look = naverLooks[slug]?.[name];
+          return (
+            <div key={name}>
+              <a href={url} target="_blank" rel="noreferrer">
+                <strong>{name} 예약 <span aria-hidden="true">↗</span></strong>
+                <small>{comparison || signature ? "네이버에서 시간 확인" : first
+                  ? `남성컷 ${fee("남성컷", director)} · 여성컷 ${fee("여성컷", director)}`
+                  : `남성컷 ${fee("남성컷", director)}`} · {closed} 휴무</small>
+              </a>
+              {look && (
+                <a className={styles.look} href={`https://m.place.naver.com/hairshop/12857507/styleInfo/${look[1]}`} target="_blank" rel="noreferrer"
+                  aria-label={`${name} · ${look[0]} 네이버 사진 보기`}>
+                  {look[0]} 사진 보기 <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          );
+        })}
       </div>
       <div className={styles.contact}>
         {signature && <a href={BOOKING_URL} target="_blank" rel="noreferrer">전체 디자이너 보기 ↗</a>}

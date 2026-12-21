@@ -16,6 +16,8 @@
 .choices a:hover, .choices a:focus-visible { background: var(--ink); }
 .choices strong { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 500; letter-spacing: -.03em; }
 .choices small { color: #e3eadf; font-size: 13px; line-height: 1.55; }
+.choices a.look { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 10px 19px; background: #f4f5ef; color: #344433; font-size: 14px; word-break: keep-all; }
+.choices a.look:hover, .choices a.look:focus-visible { background: #e5eadf; text-decoration: underline; text-underline-offset: 4px; }
 .contact { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
 .contact a { display: flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; }
 
