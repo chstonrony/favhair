@@ -111,3 +111,20 @@ test("menu and three comparison guides match both Naver calendars", async () => 
     assert.doesNotMatch(panel, /startDate=|다운펌\+컷트/);
   }
 });
+
+test("first visit is reachable, with visible prices and real weekly schedules", async () => {
+  const response = await render("/first-visit");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(html.includes('rel="canonical" href="https://www.favhair.co.kr/first-visit"'));
+  const article = html.match(/<article[\s\S]*?<\/article>/)?.[0];
+  assert.ok(article);
+  assert.equal(article.match(/<details/g)?.length, 5);
+  for (const [off, id] of [["일요일","5446859"], ["월요일","5446852"]]) {
+    assert.ok(article.includes('data-off="' + off + '" href="https://m.booking.naver.com/booking/13/bizes/1019974/items/' + id + '?area=ple"'));
+  }
+  for (const label of ["학생컷","17,000원","40,000원부터","여성컷","25,000원","뿌리매직","140,000원","임시 휴무"]) assert.ok(article.includes(label),label);
+  for (const page of ["/","/guide","/services","/guide/layered-cut","/guide/down-perm-cycle"]) {
+    assert.ok((await (await render(page)).text()).includes('href="/first-visit'),page);
+  }
+});

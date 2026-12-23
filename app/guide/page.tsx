@@ -54,7 +54,7 @@ export default function GuideIndex() {
           미용실을 나선 뒤의 아침이 편하도록, 시술을 고르는 기준과 집에서 손질하는 순서를 적어 둡니다.
           남양주 호평동, 평내호평역 1번 출구 앞 페이브헤어가 상담에서 자주 드리는 이야기입니다.
         </p>
-        <div className="guide-options"><Link href="/services#prices">시술별 기본가격과 디자이너별 차이 보기 ↗</Link></div>
+        <div className="guide-options"><Link href="/first-visit">첫 방문 · 고민별 메뉴와 요일별 예약 ↗</Link><Link href="/services#prices">시술별 기본가격과 디자이너별 차이 보기 ↗</Link></div>
       </section>
       <section className="guide-index-list section-shell" aria-label="가이드 목록">
         {guides.map((guide, index) => (

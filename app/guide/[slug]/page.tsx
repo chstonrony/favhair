@@ -150,6 +150,9 @@ export default async function GuidePage({ params }: PageProps) {
               {service ? `${service.title} 상담 안내` : "페이브헤어 시술 메뉴"} ↗
             </Link>
             <Link href={service ? `/services#prices-${service.id}` : "/services#prices"}>기본가격과 추가요금 ↗</Link>
+            {["layered-cut", "mens-haircut", "down-perm-cycle", "volume-magic-vs-magic-setting", "visit-parking-booking"].includes(slug) && (
+              <Link href="/first-visit#days">호평동 매장 · 요일별 담당자 보기 ↗</Link>
+            )}
             {showBooking ? (
               <a href="#choose-stylist">{slug === "signature-perms" ? "소정 원장 예약 안내" : "디자이너별 가격과 예약"} ↓</a>
             ) : <a href={BOOKING_URL} target="_blank" rel="noreferrer">네이버 예약 시간 확인 ↗</a>}

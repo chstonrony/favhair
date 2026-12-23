@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date("2026-12-15"),
+      lastModified: new Date("2026-12-23"),
       images: ["salon-hero.jpg", "interior-01.png", "interior-02.png", "interior-03.png", "salon-detail.jpg"].map(file => SITE_URL + "/assets/" + file),
       changeFrequency: "monthly",
       priority: 1,
@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    { url: SITE_URL + "/first-visit", lastModified: new Date("2026-12-23") },
     { url: MENU_URL, lastModified: new Date(MENU_UPDATED),
       images: services.map(s => SITE_URL + "/assets/style-" + s.photo + ".png") },
     ...guides.map((guide) => ({

@@ -162,7 +162,7 @@ export const guides: Guide[] = [
     sources: [],
     related: ["layered-cut", "perm-aftercare", "color-aftercare"],
     published: "2026-11-24",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
   },
   {
     slug: "signature-perms",
@@ -467,15 +467,15 @@ export const guides: Guide[] = [
     sources: [AAD_HABITS, AAD_HEALTHY],
     related: ["perm-aftercare", "color-aftercare", "layered-cut"],
     published: "2026-11-24",
-    updated: "2026-12-21",
+    updated: "2026-12-23",
   },
   {
     slug: "down-perm-cycle",
     category: "HAIR NOTE",
     title: "다운펌 주기, 옆머리가 다시 뜰 때와 유지하는 법",
-    metaTitle: "다운펌 주기와 유지기간, 오래 유지하는 법",
+    metaTitle: "다운펌 주기와 유지법 · 호평동 남자 다운펌 커트 포함 가격",
     description:
-      "남자 다운펌은 몇 주마다 다시 해야 하는지, 왜 사람마다 유지기간이 다른지, 첫날과 아침 드라이는 어떻게 해야 하는지 정리했습니다. 남양주 호평동 미용실 페이브헤어의 안내입니다.",
+      "남자 다운펌 주기는 귀 위와 뒷머리가 다시 뜨는 시점에 따라 달라요. 평내호평역 페이브헤어의 옆 다운펌은 커트 포함 4만 원부터예요. 옆·뒤 시술 비용과 아침 손질법도 확인하세요.",
     lead: "옆머리가 다시 뜨는 시점은 새로 자라는 뿌리와 모발 상태, 시술 방식과 관리 습관에 따라 달라집니다.",
     summary: [
       "다운펌을 다시 할 시기는 모발과 두피 상태를 보고 정합니다.",
@@ -561,15 +561,15 @@ export const guides: Guide[] = [
     sources: [AAD_HEALTHY],
     related: ["mens-haircut", "perm-aftercare", "visit-parking-booking", "layered-cut"],
     published: "2026-11-24",
-    updated: "2026-12-16",
+    updated: "2026-12-23",
   },
   {
     slug: "layered-cut",
     category: "DESIGN",
     title: "긴 머리 레이어드컷, 턱선부터 할까요, 쇄골부터 할까요?",
-    metaTitle: "긴 머리 레이어드컷 사진 비교, 턱선과 쇄골 중 어디부터?",
+    metaTitle: "긴 머리 레이어드컷 비교 · 호평동 미용실 커트 가격과 예약",
     description:
-      "머리를 자주 묶으면 쇄골 부근부터, 얼굴 옆선을 감싸고 싶다면 턱선부터 살펴보세요. 호평동 페이브헤어의 긴 머리 스타일 두 가지를 사진으로 비교하고, 중단발이나 숱이 적은 머리에 층을 내는 방법과 드라이 순서를 확인하세요.",
+      "묶을 때 옆머리가 빠지면 쇄골부터, 얼굴선을 감싸려면 턱선부터 층을 비교해 보세요. 평내호평역 페이브헤어에서 여성컷과 디자인컷의 차이, 샴푸 포함 가격과 요일별 담당자를 확인하세요.",
     lead: "얼굴 옆선을 감싸고 싶다면 턱선, 자주 묶는 긴 머리라면 쇄골 근처부터 층을 생각해 보세요. 어깨에 닿는 중단발은 끝이 뻗는 방향까지 보고 정하는 게 좋습니다.",
     summary: [
       "레이어드컷은 층의 양보다 층이 시작되는 위치가 인상을 정합니다.",
@@ -676,7 +676,7 @@ export const guides: Guide[] = [
     sources: [AAD_HEALTHY],
     related: ["perm-aftercare", "volume-magic-vs-magic-setting", "visit-parking-booking"],
     published: "2026-11-24",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
   },
   {
     slug: "mens-haircut",
@@ -740,7 +740,7 @@ export const guides: Guide[] = [
       { q: "리젠트컷을 상담할 때 어떤 사진이 도움이 되나요?", a: "원하는 앞머리 높이가 보이는 정면 사진과 귀 주위 길이가 보이는 옆모습을 함께 고르세요. 평소 제품을 사용하는지도 알려 주시면 좋아요." },
     ],
     sources: [], related: ["down-perm-cycle", "visit-parking-booking"],
-    published: "2026-12-15", updated: "2026-12-16",
+    published: "2026-12-15", updated: "2026-12-23",
   },
   {
     slug: "roots-or-full-color",

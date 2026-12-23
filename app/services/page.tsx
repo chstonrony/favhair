@@ -50,6 +50,7 @@ export default function Services() {
           {services.map(s => <a key={s.id} href={`#${s.id}`}>{s.shortName}</a>)}
           <a href="#prices">가격표 ↓</a>
           <a href="#booking">예약 ↓</a>
+          <Link href="/first-visit">첫 방문 · 요일별 예약 ↗</Link>
         </nav>
       </header>
       <div className="section-shell menu-list" id="menu">
