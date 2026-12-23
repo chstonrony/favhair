@@ -4,7 +4,7 @@ import StyleGallery from "./components/StyleGallery";
 import { guides, BOOKING_URL, KAKAO_URL, SITE_URL, MAP_URL } from "./lib/guides";
 import { catalog, GOOGLE_MAP, INSTAGRAM_URL, PLACE_URL, SALON_ID, salonAddress } from "./lib/salon";
 import { customerReviews } from "./lib/reviews";
-import { DAANGN_URL } from "./lib/channels";
+import { DAANGN_URL, SOJEONG_BOOKING, MINSEO_BOOKING } from "./lib/channels";
 import { visitQuestions } from "./lib/visit-questions";
 import Link from "next/link";
 
@@ -201,7 +201,13 @@ export default function Home() {
             <span>02</span>
             <p>MEET THE ARTISTS</p>
           </div>
-          <h2>당신의 시간을 이해하는 사람들</h2>
+          <div>
+            <h2>당신의 시간을 이해하는 사람들</h2>
+            <div className="guide-options">
+              <Link href="/first-visit">첫 방문 · 학생컷과 성인 커트 가격 보기 ↗</Link>
+              <Link href="/first-visit#days">요일별 담당자 찾기 ↗</Link>
+            </div>
+          </div>
         </div>
         <div className="team-grid">
           <article className="team-card">
@@ -216,7 +222,7 @@ export default function Home() {
               <span>17 YEARS · ONE PLACE</span>
             </div>
             <p className="team-description">오래 보아야 알 수 있는 취향까지 기억하고, 자연스럽게 오래가는 스타일을 제안합니다.</p>
-            <a className="text-link" href={BOOKING_URL} target="_blank" rel="noreferrer">소정 원장 예약 ↗</a>
+            <a className="text-link" href={SOJEONG_BOOKING} target="_blank" rel="noreferrer">소정 원장 예약 ↗</a>
           </article>
           <article className="team-card">
             <div className="team-photo minseo-photo">
@@ -230,7 +236,7 @@ export default function Home() {
               <span>FAV HAIR ARTIST</span>
             </div>
             <p className="team-description">고객의 분위기와 일상에 섬세하게 어울리는, 편안하고 감각적인 디자인을 함께 찾습니다.</p>
-            <a className="text-link" href={BOOKING_URL} target="_blank" rel="noreferrer">민서 실장 예약 ↗</a>
+            <a className="text-link" href={MINSEO_BOOKING} target="_blank" rel="noreferrer">민서 실장 예약 ↗</a>
           </article>
         </div>
       </section>
@@ -353,6 +359,7 @@ export default function Home() {
           <article>
             <p className="visit-label">OPENING HOURS</p>
             <p>매일 10:00 — 19:00</p>
+            <div className="link-row"><Link href="/first-visit#days">일요일·월요일 담당자와 예약 시간 확인 ↗</Link></div>
             <p className="visit-note">건물 지하와 뒤편에 주차할 수 있습니다.<br />지하주차장 주차권은 매장에서 드립니다.</p>
           </article>
           <article>

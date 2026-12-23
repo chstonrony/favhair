@@ -128,3 +128,19 @@ test("first visit is reachable, with visible prices and real weekly schedules", 
     assert.ok((await (await render(page)).text()).includes('href="/first-visit'),page);
   }
 });
+
+test("home stylist buttons skip the list and the first visit page leads with cut prices", async () => {
+  const home = await (await render("/")).text();
+  const team = home.match(/<section[^>]*id="team"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(team);
+  for (const [name, id] of [["소정 원장", "5446852"], ["민서 실장", "5446859"]]) {
+    assert.ok(team.includes('items/' + id + '?area=ple" target="_blank" rel="noreferrer">' + name + ' 예약'));
+  }
+  assert.ok(team.includes('href="/first-visit#days"'));
+  const first = await (await render("/first-visit")).text();
+  const initial = first.match(/<details[^>]*>[\s\S]*?<\/details>/)?.[0];
+  assert.ok(initial?.includes("open=") && initial.includes("학생컷") && initial.includes("19,000원"));
+  for (const id of ["cut-prices", "days"]) {
+    assert.ok(first.includes('href="#' + id + '"') && first.includes('id="' + id + '"'));
+  }
+});

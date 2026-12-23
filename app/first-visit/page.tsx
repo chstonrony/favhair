@@ -8,14 +8,17 @@ import { fee } from "../lib/prices";
 import styles from "./visit.module.css";
 
 const url = SITE_URL + "/first-visit";
-const title = "호평동 일요일·월요일 미용실 | 페이브헤어 첫 방문 가격과 예약";
-const description = "평내호평역 1번 출구에서 254m, 일요일은 소정 원장, 월요일은 민서 실장이 근무합니다. 남자 커트·다운펌, 여성컷, 뿌리염색, 볼륨매직 기본가격과 주차 안내를 보고 네이버 예약 시간을 확인하세요.";
+const title = "호평동 일요일·월요일 미용실 | 페이브헤어 학생컷·성인 커트 가격과 예약";
+const description = `평내호평역 1번 출구에서 254m, 호평동 페이브헤어 학생컷은 민서 실장 ${fee("학생컷")}, 소정 원장 ${fee("학생컷", true)}입니다. 일요일은 소정 원장, 월요일은 민서 실장이 근무해요. 커트·다운펌·염색 기본가격과 네이버 예약을 확인하세요.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: url },
   openGraph: { title, description, url, type: "website", locale: "ko_KR", siteName: "페이브헤어 FAV HAIR", images: [SITE_URL + "/og.png"] },
 };
 
 const needs = [
+  { question: "학생컷과 성인 커트 가격이 궁금해요", tab: "컷", guide: "visit-parking-booking", more: "매장 위치와 주차장 입구 확인",
+    menus: ["학생컷", "남성컷", "여성컷"],
+    tip: "여성컷에 샴푸를 추가하면 5,000원이 더해져요. 학생컷 적용 대상이나 가족이 함께 방문할 때 가능한 시간은 매장에 먼저 문의해 주세요." },
   { question: "남자 커트만 할지, 옆머리도 누를지 고민돼요", tab: "컷 · 펌", guide: "mens-haircut", more: "옆머리와 앞머리 스타일 비교",
     menus: ["남성컷", "다운펌 + 컷", "다운펌 + 컷 (옆·뒤)", "남성 디자인펌"],
     tip: "귀 위가 길어져 부풀었다면 남성컷부터 상담하세요. 짧게 잘라도 뜬다면 ‘펌’에서 다운펌+컷트를 고르세요. 커트가 포함돼요. 애즈펌처럼 앞머리 흐름까지 바꾸려면 남성 디자인펌을 고르고 다운펌 추가 비용을 확인하세요." },
@@ -28,9 +31,6 @@ const needs = [
   { question: "뿌리만 염색할까요, 전체 색을 맞출까요?", tab: "컬러", guide: "roots-or-full-color", more: "머리 길이별 염색 비용 확인",
     menus: ["여성 뿌리염색 (3cm 이내)", "여성 전체염색 (숏컷)", "여성 전체염색 (단발)", "남성 뿌리염색 + 컷"],
     tip: "끝 색이 마음에 들고 새로 자란 부분이 3cm 이내라면 뿌리염색을 살펴보세요. 중간과 끝의 톤이 다르면 전체염색을 상담해 주세요. 여성 염색은 커트 별도이며 기장에 따라 추가 비용이 있어요." },
-  { question: "학생컷과 성인 커트 가격이 궁금해요", tab: "컷", guide: "visit-parking-booking", more: "매장 위치와 주차장 입구 확인",
-    menus: ["학생컷", "남성컷", "여성컷"],
-    tip: "가격표의 17,000원은 민서 실장 학생컷 기준이에요. 학생컷 적용 대상이나 가족이 함께 방문할 때 가능한 시간은 매장에 먼저 문의해 주세요." },
 ];
 const rows = [...new Set(needs.flatMap(n => n.menus))].map(menu => {
   const shared = menu.startsWith("다운펌");
@@ -56,13 +56,17 @@ export default function FirstVisit() {
         <p className="guide-eyebrow">FAV HAIR　 /　 FIRST VISIT</p>
         <h1>처음 오시는 날,<br />어떤 머리를 할까요?</h1>
         <p>호평동 페이브헤어는 평내호평역 1번 출구에서 254m 거리에 있어요. 매일 오전 10시부터 오후 7시까지 문을 열어요.</p>
+        <nav className={styles.links} aria-label="첫 방문 바로가기">
+          <a href="#days">요일별 담당자와 예약 ↓</a>
+          <a href="#cut-prices">학생컷·성인 커트 가격 ↓</a>
+        </nav>
       </header>
       <div className={styles.grid}>
-        <section>
+        <section id="cut-prices" className={styles.menus}>
           <h2>어떤 고민이 있으세요?</h2>
           <p>한 가지를 펼치면 네이버 예약 메뉴와 기본가격이 보여요.</p>
           {needs.map(({ question, tab, guide, more, tip, menus }) =>
-            <details key={guide} name="need">
+            <details key={guide} name="need" open={guide === "visit-parking-booking"}>
               <summary>{question}</summary>
               <small>네이버 예약　/　{tab}</small>
               <p>{tip}</p>
