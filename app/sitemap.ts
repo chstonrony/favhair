@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    { url: SITE_URL + "/first-visit", lastModified: new Date("2026-12-23") },
+    { url: SITE_URL + "/first-visit", lastModified: new Date("2026-12-26") },
     { url: MENU_URL, lastModified: new Date(MENU_UPDATED),
       images: services.map(s => SITE_URL + "/assets/style-" + s.photo + ".png") },
     ...guides.map((guide) => ({

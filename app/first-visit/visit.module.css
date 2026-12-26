@@ -34,3 +34,7 @@
 @media(max-width:360px) { .wrap table {font-size:11px} .days span {font-size:13px} }
 .menus { scroll-margin-top: 90px }
 .wrap header + .grid { margin-top: 22px }
+.compare { display:flex; justify-content:center; align-items:center; min-height:48px; padding:10px; margin-top:14px; background:#324832; color:white; font-size:15px; text-align:center }
+.compare:hover, .compare:focus-visible { background:#202e21 }
+.days .links { margin:4px 0 0 }
+.days aside { margin:12px 0 0; background:var(--paper-bright) }

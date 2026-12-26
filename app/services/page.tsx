@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GuideFooter, GuideHeader } from "../components/GuideChrome";
 import { BOOKING_URL, PHONE_HREF, SITE_URL } from "../lib/guides";
 import { DAANGN_URL, PRICE_URL, PLACE_URL } from "../lib/channels";
+import { FirstVisitTerms } from "../components/FirstVisitTerms";
 import { checked, prices, won } from "../lib/prices";
 import { catalog, GOOGLE_MAP, MENU_URL, MENU_UPDATED, SALON_ID, salonAddress, services } from "../lib/salon";
 import "./services.css";
@@ -82,6 +83,7 @@ export default function Services() {
           여성 염색에 커트를 추가하실 땐 예약 요청사항에 적어 주세요. 커트 비용은 별도예요.</p>
         <p>여성 일반펌, 세팅디지털펌, 볼륨매직, 매직세팅펌, 전체염색 등은 어깨 아래 20,000원, 가슴 아래 40,000원의 기장 추가요금이 있습니다.
           약제와 시술 범위에 따라 달라질 수 있어 최종 금액은 예약 전에 확인해 주세요.</p>
+        <FirstVisitTerms />
         <div className="price-grid">
           {prices.map(group => (
             <table key={group.id} id={`prices-${group.id}`}>
@@ -109,7 +111,7 @@ export default function Services() {
         <h2>디자이너와 예약 시간 선택</h2>
         <p>네이버 예약에서 소정 대표원장 또는 민서 실장을 선택하면 시술별 가격과 가능한 시간을 볼 수 있어요.
           모발 길이에 따라 금액이 달라질 수 있습니다. 메뉴 선택이 어렵다면 <a href={PHONE_HREF}>031-511-7345</a>로 문의해 주세요.</p>
-        <p>매일 10:00~19:00 · 경기 남양주시 늘을2로 26 메인시네마타워 2층 203-1호</p>
+        <p>기본 영업시간 10:00~19:00 · 경기 남양주시 늘을2로 26 메인시네마타워 2층 203-1호</p>
         <div className="link-row">
           <Link href="/guide/visit-parking-booking">오시는 길과 주차</Link>
           <a href={GOOGLE_MAP} target="_blank" rel="noreferrer">구글 지도 ↗</a>

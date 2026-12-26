@@ -144,3 +144,31 @@ test("home stylist buttons skip the list and the first visit page leads with cut
     assert.ok(first.includes('href="#' + id + '"') && first.includes('id="' + id + '"'));
   }
 });
+
+test("public coupon limits and price labels are visible before booking", async () => {
+  for (const page of ["/first-visit", "/services"]) {
+    const html = await (await render(page)).text();
+    const note = html.match(/<aside[^>]+aria-label="네이버 첫 방문 쿠폰 사용 조건"[\s\S]*?<\/aside>/)?.[0];
+    assert.ok(note, page);
+    for (const text of ["5만 원 이상", "커트와 다운펌은 제외", "https://m.place.naver.com/hairshop/12857507/home"]) {
+      assert.ok(note.includes(text), text);
+    }
+  }
+  const visit = await (await render("/first-visit")).text();
+  for (const text of ["17,000원은 민서 실장의 학생컷", "1세부터 19세", "펌 40,000원은 옆머리 다운펌", "날짜, 시간으로 검색"]) assert.ok(visit.includes(text), text);
+  const days = visit.match(/<section id="days"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(days.includes('href="https://m.place.naver.com/hairshop/12857507/stylist"'));
+  assert.ok(days.includes('href="tel:031-511-7345"'));
+});
+
+test("the salon's link hub connects each artist to their own calendar", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const hub = await readFile(new URL("../public/hub/index.html", import.meta.url), "utf8");
+  assert.ok(hub.includes('href="/first-visit#cut-prices"'));
+  const cards = hub.match(/<article class="artist">[\s\S]*?<\/article>/g);
+  assert.equal(cards.length, 2);
+  for (const [name, id] of [["민서 실장", "5446859"], ["소정 원장", "5446852"]]) {
+    const card = cards.find(c => c.includes('class="name">' + name + '</div>'));
+    assert.ok(card.includes('items/' + id + '?area=ple"'));
+  }
+});

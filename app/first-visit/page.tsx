@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideFooter, GuideHeader } from "../components/GuideChrome";
 import { STYLISTS, PLACE_URL } from "../lib/channels";
-import { KAKAO_URL, SITE_URL, MAP_URL } from "../lib/guides";
+import { BOOKING_URL, KAKAO_URL, SITE_URL, MAP_URL } from "../lib/guides";
 import { SALON_ID, salonAddress, GOOGLE_MAP } from "../lib/salon";
 import { fee } from "../lib/prices";
+import { FirstVisitTerms } from "../components/FirstVisitTerms";
 import styles from "./visit.module.css";
 
 const url = SITE_URL + "/first-visit";
@@ -18,16 +19,16 @@ export const metadata: Metadata = {
 const needs = [
   { question: "학생컷과 성인 커트 가격이 궁금해요", tab: "컷", guide: "visit-parking-booking", more: "매장 위치와 주차장 입구 확인",
     menus: ["학생컷", "남성컷", "여성컷"],
-    tip: "여성컷에 샴푸를 추가하면 5,000원이 더해져요. 학생컷 적용 대상이나 가족이 함께 방문할 때 가능한 시간은 매장에 먼저 문의해 주세요." },
+    tip: `네이버에서 보신 커트 ${fee("학생컷")}은 민서 실장의 학생컷 가격이에요. 두 분 모두 1세부터 19세까지 학생컷으로 예약할 수 있어요. 여성컷에 샴푸를 추가하면 5,000원이 더해져요.` },
   { question: "남자 커트만 할지, 옆머리도 누를지 고민돼요", tab: "컷 · 펌", guide: "mens-haircut", more: "옆머리와 앞머리 스타일 비교",
     menus: ["남성컷", "다운펌 + 컷", "다운펌 + 컷 (옆·뒤)", "남성 디자인펌"],
     tip: "귀 위가 길어져 부풀었다면 남성컷부터 상담하세요. 짧게 잘라도 뜬다면 ‘펌’에서 다운펌+컷트를 고르세요. 커트가 포함돼요. 애즈펌처럼 앞머리 흐름까지 바꾸려면 남성 디자인펌을 고르고 다운펌 추가 비용을 확인하세요." },
   { question: "머리를 묶어도 옆선이 예쁜 레이어드컷을 원해요", tab: "컷", guide: "layered-cut", more: "턱선부터 낼지 쇄골부터 낼지 비교",
     menus: ["여성컷", "여성컷 + 샴푸", "여성 디자인컷 + 샴푸"],
     tip: "기존 층을 유지하며 끝만 다듬을 때는 여성컷, 긴 머리를 단발이나 숏컷으로 바꿀 때는 여성 디자인컷을 골라 주세요. 길이를 유지하며 층을 새로 내고 싶다면 평소 머리를 묶는 높이와 원하는 사진을 보내 메뉴를 확인해 주세요." },
-  { question: "곱슬은 펴고 싶은데 머리끝은 어쩌죠?", tab: "펌", guide: "volume-magic-vs-magic-setting", more: "볼륨매직과 매직세팅펌 비교",
+  { question: "뿌리매직과 볼륨매직, 어떻게 고를까요?", tab: "펌", guide: "volume-magic-vs-magic-setting", more: "볼륨매직과 매직세팅펌 비교",
     menus: ["뿌리매직", "볼륨매직", "매직세팅펌"],
-    tip: "새로 자란 부분만 펴려면 뿌리매직, 전체를 차분하게 펴려면 볼륨매직을 고르세요. 끝에 C컬이나 S컬을 넣으려면 ‘매직 디지털/세팅펌’을 찾아보세요. 기장과 약제에 따라 금액이 달라질 수 있어요." },
+    tip: `네이버에 표시되는 펌 ${fee("다운펌 + 컷")}은 옆머리 다운펌과 커트 가격이에요. 새로 자란 부분만 펴려면 뿌리매직, 전체를 차분하게 펴려면 디자인컷이 포함된 볼륨매직을 고르세요. 끝에 C컬이나 S컬을 넣으려면 ‘매직 디지털/세팅펌’을 찾아보세요. 기장과 약제에 따라 금액이 달라질 수 있어요.` },
   { question: "뿌리만 염색할까요, 전체 색을 맞출까요?", tab: "컬러", guide: "roots-or-full-color", more: "머리 길이별 염색 비용 확인",
     menus: ["여성 뿌리염색 (3cm 이내)", "여성 전체염색 (숏컷)", "여성 전체염색 (단발)", "남성 뿌리염색 + 컷"],
     tip: "끝 색이 마음에 들고 새로 자란 부분이 3cm 이내라면 뿌리염색을 살펴보세요. 중간과 끝의 톤이 다르면 전체염색을 상담해 주세요. 여성 염색은 커트 별도이며 기장에 따라 추가 비용이 있어요." },
@@ -38,7 +39,7 @@ const rows = [...new Set(needs.flatMap(n => n.menus))].map(menu => {
 });
 const data = {
   "@context": "https://schema.org", "@type": "WebPage", name: title, url, description, inLanguage: "ko-KR",
-  dateModified: "2026-12-23", isPartOf: { "@id": SITE_URL + "/#website" },
+  dateModified: "2026-12-26", isPartOf: { "@id": SITE_URL + "/#website" },
   about: { "@type": "HairSalon", "@id": SALON_ID, name: "페이브헤어", alternateName: ["페이브 헤어","FAV HAIR"],
     url: SITE_URL + "/", telephone: "+82-31-511-7345", address: salonAddress, sameAs: [PLACE_URL, GOOGLE_MAP],
     hasMap: MAP_URL, areaServed: ["남양주시 호평동", "남양주시 평내동"], openingHours: "Mo-Su 10:00-19:00",
@@ -55,7 +56,7 @@ export default function FirstVisit() {
       <header>
         <p className="guide-eyebrow">FAV HAIR　 /　 FIRST VISIT</p>
         <h1>처음 오시는 날,<br />어떤 머리를 할까요?</h1>
-        <p>호평동 페이브헤어는 평내호평역 1번 출구에서 254m 거리에 있어요. 매일 오전 10시부터 오후 7시까지 문을 열어요.</p>
+        <p>호평동 페이브헤어는 평내호평역 1번 출구에서 254m 거리에 있어요. 기본 영업시간은 오전 10시부터 오후 7시까지예요.</p>
         <nav className={styles.links} aria-label="첫 방문 바로가기">
           <a href="#days">요일별 담당자와 예약 ↓</a>
           <a href="#cut-prices">학생컷·성인 커트 가격 ↓</a>
@@ -93,7 +94,13 @@ export default function FirstVisit() {
               <strong>{s.name} 네이버 예약 ↗</strong><small>매주 {s.closed} 휴무</small>
             </a>)}
           </div>
-          <p>정기 휴무 기준이에요. 임시 휴무와 실제 빈 시간은 네이버 예약에서 확인해 주세요. 시술 메뉴는 날짜와 시간을 고른 다음 선택해요.</p>
+          <p>원하는 날이 마감이라면 네이버 예약에서 ‘날짜, 시간으로 검색’을 눌러 보세요. 임시 휴무와 실제 빈 시간도 확인할 수 있어요.</p>
+          <a className={styles.compare} href={BOOKING_URL} target="_blank" rel="noreferrer">날짜로 두 분의 빈 시간 찾기 ↗</a>
+          <div className={styles.links}>
+            <a href="#cut-prices">시술별 기본가격 보기 ↑</a>
+            <a href="tel:031-511-7345">마감 시 전화 문의 ↗</a>
+          </div>
+          <FirstVisitTerms />
         </section>
       </div>
       <section className={styles.visit}>

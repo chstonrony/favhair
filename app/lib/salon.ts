@@ -3,7 +3,7 @@ import { SITE_URL } from "./guides";
 export { INSTAGRAM_URL, PLACE_URL, GOOGLE_MAP } from "./channels";
 export const SALON_ID = `${SITE_URL}/#salon`;
 export const MENU_URL = `${SITE_URL}/services`;
-export const MENU_UPDATED = "2026-12-23";
+export const MENU_UPDATED = "2026-12-26";
 
 export const salonAddress = {
   "@type": "PostalAddress",
